@@ -43,7 +43,7 @@ Yogi Andaru
       AI Note reflects the results.
 - [x] Confirm `docs/Andaru_Yogi_VTEKI_AISE_DecisionNote.pdf` (4 pages) and
       `docs/Andaru_Yogi_VTEKI_AISE_AINote.pdf` (1 page) are current.
-- [ ] Verify the exact em-dash subject line above.
+- [x] Verify the exact em-dash subject line above.
 - [ ] **Confidential data reminder:** the official brief and its scenarios are confidential to V-TEKI.
       Do not publish the brief, scenarios, or personal contact details publicly, and do not include real
       customer/employee/personal data or secrets anywhere in the repository, ZIP, or email.

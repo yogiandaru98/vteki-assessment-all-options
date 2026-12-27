@@ -90,7 +90,7 @@ and deliverables to real files, tests and evidence in this repository.
 | Working repository (option-a..d) | `option-a/` … `option-d/`, root `README.md`, `.env.example`, `.gitignore` | One repo, synthetic data only, no secrets |
 | Execution evidence | `option-*/evidence/representative_outputs.json`, `pytest_output.txt`, `sandbox_service_tests.txt` | Real outputs; not screenshots |
 | Technical Decision Note | `docs/DecisionNote.md`, `docs/Andaru_Yogi_VTEKI_AISE_DecisionNote.pdf` | Max 6 pages (brief §3 says 4; note targets 4-5) |
-| AI Assistance & Ownership Note | `docs/AINote.md`, `docs/Andaru_Yogi_VTEKI_AISE_AINote.pdf` | Max 1 page; candidate confirms placeholders |
+| AI Assistance & Ownership Note | `docs/AINote.md`, `docs/Andaru_Yogi_VTEKI_AISE_AINote.pdf` | Max 1 page; completed with Gemini + Orca/omp disclosure, review method, estimate basis, and candidate's local verification run |
 | Submission email draft | `docs/submission-email.md` | To hc@v-teki.com; exact em-dash subject; not sent |
 | Defense briefs / matrix | `docs/defense-briefs.md`, `docs/requirements-matrix.md` | Preparation aids |
 | One-command verification | `scripts/verify.py` (`--check` or full temp-DB run) | Stdlib only, no active venv required |
