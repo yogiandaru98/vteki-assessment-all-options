@@ -186,9 +186,9 @@ say "max 6 pages in total". This note targets 4–5 compact pages and stays with
 
 ## Cross-Option Evidence & Production Path
 
-Representative outputs (`evidence/representative_outputs.json`) and historical sandbox service logs
-(`evidence/sandbox_service_tests.txt`) ship per option as earlier snapshots for provenance. Actual full
-local `pytest -v` runs are captured in each option's `evidence/pytest_output.txt`; `python scripts/verify.py`
-reproduces seed + tests in isolated temporary databases without touching committed data. The common production
-path is identity from a real IdP, a transactional database with row-level locking, isolated background
-workers for long-running work, and monitoring structured around the existing audit trails.
+Representative outputs (`evidence/representative_outputs.json`) ship per option as an earlier seed/demo
+snapshot retained for context. Actual full local `pytest -v` runs are captured in each option's
+`evidence/pytest_output.txt`; `python scripts/verify.py` reproduces seed + tests in isolated temporary
+databases without touching committed data. The common production path is identity from a real IdP, a
+transactional database with row-level locking, isolated background workers for long-running work, and
+monitoring structured around the existing audit trails.

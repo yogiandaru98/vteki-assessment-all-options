@@ -44,7 +44,7 @@ Open `http://127.0.0.1:8001` for the investigation queue UI, or `http://127.0.0.
 
 ## Verification Evidence
 
-Run `pytest -v` from `option-a/` using the repository virtualenv; the actual full run output (all `tests/test_api.py` and `tests/test_service.py` tests, including the post-dated `reviewed_outcomes` no-leakage regression) is saved in `evidence/pytest_output.txt`. `evidence/representative_outputs.json` and `evidence/sandbox_service_tests.txt` are earlier sandbox-era snapshots retained for provenance.
+Run `pytest -v` from `option-a/` using the repository virtualenv; the actual full run output (all `tests/test_api.py` and `tests/test_service.py` tests, including the post-dated `reviewed_outcomes` no-leakage regression) is saved in `evidence/pytest_output.txt`. `evidence/representative_outputs.json` is an earlier seed/ingest snapshot retained for context.
 
 ## Known Limitations
 

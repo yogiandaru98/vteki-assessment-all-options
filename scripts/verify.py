@@ -48,14 +48,10 @@ ROOT_REQUIRED = [
     "README.md",
     ".gitignore",
     ".env.example",
-    "REVISED_PROMPT.md",
     "docs/DecisionNote.md",
     "docs/Andaru_Yogi_VTEKI_AISE_DecisionNote.pdf",
     "docs/AINote.md",
     "docs/Andaru_Yogi_VTEKI_AISE_AINote.pdf",
-    "docs/submission-email.md",
-    "docs/defense-briefs.md",
-    "docs/requirements-matrix.md",
     "scripts/verify.py",
 ]
 

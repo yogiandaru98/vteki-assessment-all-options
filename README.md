@@ -24,7 +24,7 @@ option-x/
   app.py           FastAPI JSON API + Jinja2 server-rendered UI
   templates/       Minimal HTML pages
   tests/           pytest: normal + negative/challenge cases
-  evidence/        representative_outputs.json, pytest_output.txt, sandbox_service_tests.txt
+  evidence/        representative_outputs.json, pytest_output.txt, README.md
   README.md        Setup/run/test, assumptions, architecture, known limitations
 ```
 
@@ -79,25 +79,11 @@ Option C only.
 
 ## Evidence
 
-- Per option: `evidence/pytest_output.txt` (actual full pytest run), `evidence/representative_outputs.json`
-  (representative API/service outputs), `evidence/sandbox_service_tests.txt` (historical sandbox service-layer log).
+- Per option: `evidence/pytest_output.txt` (actual full pytest run) and
+  `evidence/representative_outputs.json` (representative API/service outputs).
 - Run `python scripts/verify.py` to reproduce seed + tests independently in temporary databases.
 - Root docs: `docs/DecisionNote.md` / `docs/Andaru_Yogi_VTEKI_AISE_DecisionNote.pdf`,
-  `docs/AINote.md` / `docs/Andaru_Yogi_VTEKI_AISE_AINote.pdf`,
-  `docs/submission-email.md`, `docs/defense-briefs.md`, `docs/requirements-matrix.md`.
-
-## How to Submit
-
-Send ONE email to `hc@v-teki.com` with the exact subject:
-
-```text
-[AI Solution Engineer Assessment 2027] — Yogi Andaru
-```
-
-Include the repository link or ZIP, the Decision Note PDF, the AI Note PDF, and execution evidence.
-See `docs/submission-email.md` for the draft. Do not send until the candidate has pushed the public
-repository, inserted its URL, and personally re-run `python scripts/verify.py`. Never commit the two
-confidential source PDFs (already ignored by `.gitignore`).
+  `docs/AINote.md` / `docs/Andaru_Yogi_VTEKI_AISE_AINote.pdf`.
 
 ## Known Limitations (cross-option)
 
@@ -109,5 +95,4 @@ confidential source PDFs (already ignored by `.gitignore`).
 - Option A scores are triage priority, not fraud proof or calibrated accuracy; legacy_blocked and
   post-dated reviewed_outcomes are never used as features or labels.
 - Option D classifies heuristically and makes no compliance claims (no UU PDP/GDPR certification).
-- Brief page-limit ambiguity: §3 says Decision Note max 4 pages, §§10/13 say max 6; the submitted note
-  targets <= 4–5 pages and stays within 6.
+
