@@ -24,7 +24,7 @@ option-x/
   app.py           FastAPI JSON API + Jinja2 server-rendered UI
   templates/       Minimal HTML pages
   tests/           pytest: normal + negative/challenge cases
-  evidence/        representative_outputs.json, pytest_output.txt, README.md
+  evidence/        representative_outputs.json, pytest_output.txt, sandbox_service_tests.txt, README.md
   README.md        Setup/run/test, assumptions, architecture, known limitations
 ```
 
@@ -79,8 +79,9 @@ Option C only.
 
 ## Evidence
 
-- Per option: `evidence/pytest_output.txt` (actual full pytest run) and
-  `evidence/representative_outputs.json` (representative API/service outputs).
+- Per option: `evidence/pytest_output.txt` (actual full pytest run),
+  `evidence/representative_outputs.json` (representative API/service outputs), and
+  `evidence/sandbox_service_tests.txt` (historical service-layer sandbox run).
 - Run `python scripts/verify.py` to reproduce seed + tests independently in temporary databases.
 - Root docs: `docs/DecisionNote.md` / `docs/Andaru_Yogi_VTEKI_AISE_DecisionNote.pdf`,
   `docs/AINote.md` / `docs/Andaru_Yogi_VTEKI_AISE_AINote.pdf`.

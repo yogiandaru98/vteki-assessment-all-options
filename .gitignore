@@ -9,3 +9,8 @@ __pycache__/
 # Confidential assessment references — never publish in the public repository
 /V-TEKI_AI_Solution_Engineer_Assessment_2027_Candidate_v2.0.pdf
 /Prompt Assessment V-TEKI.pdf
+# Optional working notes kept locally, not published
+/REVISED_PROMPT.md
+/docs/submission-email.md
+/docs/defense-briefs.md
+/docs/requirements-matrix.md

@@ -42,6 +42,7 @@ OPTION_REQUIRED = [
     "tests/test_api.py",
     "evidence/representative_outputs.json",
     "evidence/pytest_output.txt",
+    "evidence/sandbox_service_tests.txt",
 ]
 
 ROOT_REQUIRED = [
