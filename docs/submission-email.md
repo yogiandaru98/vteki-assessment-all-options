@@ -15,7 +15,8 @@ I am submitting my take-home assessment for the AI Solution Engineer 2027 positi
 
 Deliverables:
 - Public GitHub repository (all four options: option-a, option-b, option-c, option-d):
-  <INSERT PUBLIC REPOSITORY URL AFTER PUSH>
+  https://github.com/yogiandaru98/vteki-assessment-all-options
+  [CANDIDATE: confirm URL opens and repository stays public before sending this draft.]
 - Technical Decision Note (PDF): Andaru_Yogi_VTEKI_AISE_DecisionNote.pdf (<= 6 pages)
 - AI Assistance & Ownership Note (PDF): Andaru_Yogi_VTEKI_AISE_AINote.pdf (<= 1 page)
 - Execution evidence: per-option evidence folders (option-a/evidence ... option-d/evidence) containing
@@ -35,7 +36,9 @@ Yogi Andaru
 - [ ] Push the repository to the public GitHub repository (keep it public/readable).
 - [ ] Ensure the two confidential source PDFs are NOT committed (they are listed in `.gitignore`; never
       publish or attach the brief/scenarios).
-- [ ] Paste the final public repository URL into the body above and verify the link opens.
+- [ ] Verify https://github.com/yogiandaru98/vteki-assessment-all-options is public and opens without login.
+- [ ] Confirm the two confidential source PDFs remain absent from the public repository (they are ignored
+      by `.gitignore`).
 - [ ] Run `python scripts/verify.py --check` and `python scripts/verify.py` personally, then confirm the
       AI Note reflects the results.
 - [ ] Confirm `docs/Andaru_Yogi_VTEKI_AISE_DecisionNote.pdf` (4 pages) and
