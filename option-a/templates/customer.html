@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>{{ detail.customer.customer_id }} — Risk Investigation Detail</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 24px; color: #1f2937; background: #f8fafc; }
+    .panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 18px; }
+    .banner { background: #fffbeb; border: 1px solid #fcd34d; color: #78350f; padding: 10px; border-radius: 6px; margin-bottom: 16px; font-size: 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 8px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+    th { background: #f1f5f9; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 900px) { .grid2 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <p><a href="/?as_of={{ detail.as_of }}">&larr; Back to Review Queue</a></p>
+  <h1>{{ detail.customer.customer_id }} — {{ detail.customer.full_name }}</h1>
+  <div class="banner">{{ detail.honest_claim_statement }}</div>
+
+  <div class="panel">
+    <h2>Point-in-Time Risk Summary (as of <code>{{ detail.as_of }}</code>)</h2>
+    <p>
+      <strong>Rule Score ({{ detail.risk.rule_method_version }}):</strong> <code>{{ detail.risk.rule_score }}/100</code> (Rank #{{ detail.risk.rule_rank }}) |
+      <strong>Anomaly Score ({{ detail.risk.anomaly_method_version }}):</strong> <code>{{ detail.risk.anomaly_score }}/100</code> (Rank #{{ detail.risk.anomaly_rank }}) |
+      <strong>Registered:</strong> <code>{{ detail.customer.created_at }}</code> |
+      <strong>KYC:</strong> {{ detail.customer.kyc_tier }}
+    </p>
+    <h3>Rule Reason Breakdown</h3>
+    <table>
+      <thead><tr><th>Reason Code</th><th>Points</th><th>Explanation</th></tr></thead>
+      <tbody>
+        {% for r in detail.risk.reasons %}
+        <tr><td><code>{{ r.code }}</code></td><td>+{{ r.points }}</td><td>{{ r.explanation }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid2">
+    <div class="panel">
+      <h2>Point-in-Time Features (&le; as_of)</h2>
+      <table>
+        <thead><tr><th>Feature</th><th>Value</th></tr></thead>
+        <tbody>
+          {% for k, v in detail.risk.features.items() %}
+          <tr><td><code>{{ k }}</code></td><td><strong>{{ v }}</strong></td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="panel">
+      <h2>Device Sharing &amp; Retrospective Context</h2>
+      <h3>Devices Observed &le; as_of</h3>
+      <table>
+        <thead><tr><th>Device</th><th>Accounts</th><th>Peers</th></tr></thead>
+        <tbody>
+          {% for d in detail.device_sharing_evidence %}
+          <tr><td><code>{{ d.device_id }}</code></td><td>{{ d.account_count }}</td><td><small>{{ ", ".join(d.accounts) }}</small></td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <h3>Retrospective Context (NOT Used in Scoring)</h3>
+      <p><small>{{ detail.retrospective_label_context.warning }}</small></p>
+      <p><strong>legacy_blocked:</strong> <code>{{ detail.retrospective_label_context.legacy_blocked }}</code></p>
+      {% if detail.retrospective_label_context.reviewed_outcome %}
+        <p>
+          <strong>Manual Review:</strong> <code>{{ detail.retrospective_label_context.reviewed_outcome.outcome }}</code>
+          (reviewed_at: <code>{{ detail.retrospective_label_context.reviewed_outcome.reviewed_at }}</code>) —
+          {{ detail.retrospective_label_context.reviewed_outcome.reviewer_note }}
+        </p>
+      {% else %}
+        <p><strong>Manual Review:</strong> Unreviewed</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="panel">
+      <h2>Recent Login Events (&le; as_of)</h2>
+      <table>
+        <thead><tr><th>Timestamp</th><th>Device</th><th>Success</th><th>Country</th></tr></thead>
+        <tbody>
+          {% for l in detail.recent_logins_as_of %}
+          <tr><td><code>{{ l.event_ts }}</code></td><td><code>{{ l.device_id }}</code></td><td>{{ "OK" if l.success else "FAILED" }}</td><td>{{ l.ip_country }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="panel">
+      <h2>Recent Transactions (&le; as_of)</h2>
+      <table>
+        <thead><tr><th>Timestamp</th><th>Type</th><th>Amount (IDR)</th><th>Device</th></tr></thead>
+        <tbody>
+          {% for t in detail.recent_transactions_as_of %}
+          <tr><td><code>{{ t.event_ts }}</code></td><td>{{ t.tx_type }}</td><td>{{ "{:,}".format(t.amount_idr) }}</td><td><code>{{ t.device_id }}</code></td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</body>
+</html>

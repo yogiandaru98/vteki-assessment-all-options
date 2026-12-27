@@ -1,0 +1,27 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.4.2, pluggy-1.7.0 -- D:\laragon\www\vteki-assessment-all-options\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\laragon\www\vteki-assessment-all-options\option-b
+plugins: anyio-4.16.0
+collecting ... collected 12 items
+
+tests/test_api.py::test_api_health_ui_and_role_filtering PASSED          [  8%]
+tests/test_api.py::test_api_qa_authorization_and_injection_defense PASSED [ 16%]
+tests/test_api.py::test_api_unanswerable_question_returns_insufficient_evidence PASSED [ 25%]
+tests/test_api.py::test_api_adversarial_document_is_flagged_and_never_leaks PASSED [ 33%]
+tests/test_api.py::test_api_viewer_restricted_access_remains_forbidden PASSED [ 41%]
+tests/test_service.py::test_obligations_vs_permissions_guidance_and_exact_offsets PASSED [ 50%]
+tests/test_service.py::test_role_based_access_control_enforced_at_retrieval_time PASSED [ 58%]
+tests/test_service.py::test_grounded_qa_and_unanswerable_question PASSED [ 66%]
+tests/test_service.py::test_adversarial_prompt_injection_document_is_quarantined_and_never_leaks PASSED [ 75%]
+tests/test_service.py::test_injection_prose_outside_clauses_is_flagged_but_never_retrieved_by_qa PASSED [ 83%]
+tests/test_service.py::test_malformed_and_unavailable_extractor_output_handled_safely PASSED [ 91%]
+tests/test_service.py::test_audit_log_does_not_leak_restricted_citations_to_viewer PASSED [100%]
+
+============================== warnings summary ===============================
+..\.venv\Lib\site-packages\fastapi\testclient.py:1
+  D:\laragon\www\vteki-assessment-all-options\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 12 passed, 1 warning in 2.38s ========================

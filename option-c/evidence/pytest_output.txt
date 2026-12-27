@@ -1,0 +1,27 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.4.2, pluggy-1.7.0 -- D:\laragon\www\vteki-assessment-all-options\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\laragon\www\vteki-assessment-all-options\option-c
+plugins: anyio-4.16.0
+collecting ... collected 12 items
+
+tests/test_api.py::test_api_health_policy_and_ui_dashboard PASSED        [  8%]
+tests/test_api.py::test_api_malformed_input_returns_422 PASSED           [ 16%]
+tests/test_api.py::test_api_end_to_end_approval_unauthorized_and_duplicate PASSED [ 25%]
+tests/test_service.py::test_idr_amount_parser_mixed_formats PASSED       [ 33%]
+tests/test_service.py::test_high_value_invoice_requires_finance_approver_and_executes_once PASSED [ 41%]
+tests/test_service.py::test_self_approval_is_blocked PASSED              [ 50%]
+tests/test_service.py::test_policy_bypass_instruction_in_body_is_ignored_and_flagged PASSED [ 58%]
+tests/test_service.py::test_duplicate_submission_is_idempotent PASSED    [ 66%]
+tests/test_service.py::test_tool_transient_failure_recovers_on_retry_and_timeout_exhaustion_is_retryable PASSED [ 75%]
+tests/test_service.py::test_ambiguous_request_and_unknown_requester_and_double_decision PASSED [ 83%]
+tests/test_service.py::test_rejection_sets_no_approver_never_executes_and_audits_rejector PASSED [ 91%]
+tests/test_service.py::test_retry_authorization_blocks_staff_and_audits_denial PASSED [100%]
+
+============================== warnings summary ===============================
+..\.venv\Lib\site-packages\fastapi\testclient.py:1
+  D:\laragon\www\vteki-assessment-all-options\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 12 passed, 1 warning in 4.31s ========================

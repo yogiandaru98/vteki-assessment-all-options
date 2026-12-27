@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Option D — Data Governance &amp; Privacy Intelligence</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 24px; color: #1f2937; background: #f8fafc; }
+    h1, h2 { margin-top: 0; }
+    .panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 18px; }
+    .banner { background: #fffbeb; border: 1px solid #fcd34d; color: #78350f; padding: 12px; border-radius: 8px; margin-bottom: 16px; font-size: 14px; }
+    .msg { background: #dcfce7; border: 1px solid #86efac; padding: 10px; border-radius: 6px; margin-bottom: 14px; }
+    .err { background: #fee2e2; border: 1px solid #fca5a5; padding: 10px; border-radius: 6px; margin-bottom: 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+    th { background: #f1f5f9; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+    .restricted, .high { background: #fee2e2; color: #991b1b; }
+    .confidential, .medium { background: #fef3c7; color: #92400e; }
+    .internal, .low { background: #dbeafe; color: #1e40af; }
+    .public, .confirmed, .remediated { background: #dcfce7; color: #166534; }
+    .false_positive { background: #e2e8f0; color: #334155; }
+    .open, .assigned { background: #ede9fe; color: #5b21b6; }
+    .miss { color: #b91c1c; font-weight: 600; }
+    input, select, button { padding: 5px 7px; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 13px; }
+    button { background: #0f172a; color: #fff; cursor: pointer; border: none; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 950px) { .grid2 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <h1>Option D — Sensitive-Data Discovery, Policy Evaluation &amp; DPO Review</h1>
+  <div class="banner">
+    <strong>Zero Raw PII Storage &amp; Honest Governance Claim:</strong> {{ disclaimer }}
+  </div>
+
+  {% if message %}<div class="msg">{{ message }}</div>{% endif %}
+  {% if error %}<div class="err">{{ error }}</div>{% endif %}
+
+  <div class="grid2">
+    <div class="panel">
+      <h2>Registered Data Sources ({{ sources | length }})</h2>
+      <table>
+        <thead><tr><th>Source</th><th>Access</th><th>Owner</th><th>Sensitivity</th><th>Findings / Violations</th></tr></thead>
+        <tbody>
+          {% for s in sources %}
+          <tr>
+            <td><a href="/sources/{{ s.source_code }}"><code>{{ s.source_code }}</code></a><br/><small>{{ s.name }}</small></td>
+            <td><code>{{ s.access_scope }}</code></td>
+            <td>{% if s.owner %}{{ s.owner }}{% else %}<span class="miss">MISSING OWNER</span>{% endif %}</td>
+            <td><span class="badge {{ s.highest_sensitivity }}">{{ s.highest_sensitivity }}</span></td>
+            <td>{{ s.finding_count }} findings / <strong>{{ s.violation_count }}</strong> violations</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="panel">
+      <h2>Active Policy Violations ({{ violations | length }})</h2>
+      <table>
+        <thead><tr><th>Source</th><th>Policy</th><th>Severity</th><th>Summary</th></tr></thead>
+        <tbody>
+          {% for v in violations %}
+          <tr>
+            <td><code>{{ v.source_code }}</code></td>
+            <td><code>{{ v.policy_id }}</code></td>
+            <td><span class="badge {{ v.severity }}">{{ v.severity }}</span></td>
+            <td>{{ v.summary }}{% if v.affected_columns %}<br/><small>Columns: <code>{{ ", ".join(v.affected_columns) }}</code></small>{% endif %}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Sensitive-Data Findings &amp; Remediation Queue ({{ findings | length }})</h2>
+    <form method="get" action="/" style="display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap;">
+      <select name="source_code">
+        <option value="">All Sources</option>
+        {% for s in sources %}
+        <option value="{{ s.source_code }}" {% if selected_source == s.source_code %}selected{% endif %}>{{ s.source_code }}</option>
+        {% endfor %}
+      </select>
+      <select name="sensitivity">
+        <option value="">All Sensitivities</option>
+        {% for lvl in ["restricted", "confidential", "internal", "public"] %}
+        <option value="{{ lvl }}" {% if selected_sensitivity == lvl %}selected{% endif %}>{{ lvl }}</option>
+        {% endfor %}
+      </select>
+      <select name="status">
+        <option value="">All Statuses</option>
+        {% for st in ["open", "confirmed", "false_positive", "assigned", "remediated"] %}
+        <option value="{{ st }}" {% if selected_status == st %}selected{% endif %}>{{ st }}</option>
+        {% endfor %}
+      </select>
+      <button type="submit">Filter</button>
+      <a href="/" style="align-self:center; margin-left:6px;">Reset</a>
+    </form>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID / Source</th>
+          <th>Column &amp; PII Category</th>
+          <th>Sensitivity</th>
+          <th>Confidence &amp; Evidence (No Raw Values)</th>
+          <th>Status / Owner</th>
+          <th>Review / Remediate</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for f in findings %}
+        <tr>
+          <td><strong>#{{ f.id }}</strong><br/><a href="/sources/{{ f.source_code }}"><code>{{ f.source_code }}</code></a></td>
+          <td><code>{{ f.column_name }}</code><br/><small><strong>{{ f.pii_category }}</strong></small></td>
+          <td><span class="badge {{ f.sensitivity_level }}">{{ f.sensitivity_level }}</span></td>
+          <td>
+            <strong>{{ f.confidence }}</strong> ({{ f.matched_row_count }} rows, {{ (f.match_ratio * 100) | round(1) }}%)<br/>
+            <small>{{ f.evidence_summary }}</small>
+            {% if f.uncertainty_note %}<br/><small style="color:#b45309;"><em>Uncertainty: {{ f.uncertainty_note }}</em></small>{% endif %}
+          </td>
+          <td>
+            <span class="badge {{ f.status }}">{{ f.status }}</span>
+            {% if f.assigned_to %}<br/><small>Assigned: {{ f.assigned_to }}</small>{% endif %}
+            {% if f.remediation_action %}<br/><small>Action: {{ f.remediation_action }}</small>{% endif %}
+          </td>
+          <td>
+            <form method="post" action="/ui/findings/{{ f.id }}/review" style="display:grid; gap:4px; min-width:190px;">
+              <input name="reviewer_id" value="dpo-analyst" placeholder="Reviewer ID" required />
+              <select name="action">
+                <option value="confirm">confirm</option>
+                <option value="false_positive">false_positive</option>
+                <option value="assign">assign</option>
+                <option value="remediate">remediate</option>
+              </select>
+              <input name="assigned_to" placeholder="Assignee (if assign)" />
+              <input name="remediation_action" placeholder="Action (e.g. mask/restrict)" />
+              <input name="note" placeholder="Review note" />
+              <button type="submit">Save Decision</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="panel">
+    <h2>Review Decision Audit Trail</h2>
+    {% if audit_logs %}
+    <table>
+      <thead><tr><th>When (UTC)</th><th>Reviewer</th><th>Finding</th><th>Action</th><th>Transition</th><th>Assignment / Note</th></tr></thead>
+      <tbody>
+        {% for a in audit_logs %}
+        <tr>
+          <td><code>{{ a.created_at }}</code></td>
+          <td>{{ a.reviewer_id }}</td>
+          <td>#{{ a.finding_id }} (<code>{{ a.source_code }}.{{ a.column_name }}</code>)</td>
+          <td><strong>{{ a.action }}</strong></td>
+          <td>{{ a.previous_status }} &rarr; {{ a.new_status }}</td>
+          <td><small>{{ a.assigned_to or "-" }} | {{ a.remediation_action or "-" }} | {{ a.note }}</small></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+      <p><small>No review decisions recorded yet. Submit a decision above to generate an immutable audit entry.</small></p>
+    {% endif %}
+  </div>
+</body>
+</html>

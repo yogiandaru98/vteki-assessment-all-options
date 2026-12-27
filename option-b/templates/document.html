@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>{{ detail.document.doc_code }} — Source Inspection</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 24px; color: #1f2937; background: #f8fafc; }
+    .panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 18px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 8px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+    th { background: #f1f5f9; }
+    pre { background: #f1f5f9; padding: 12px; border-radius: 6px; white-space: pre-wrap; font-size: 13px; }
+    .warn { background: #fecaca; color: #7f1d1d; padding: 4px 8px; border-radius: 4px; font-weight: 700; display: inline-block; }
+  </style>
+</head>
+<body>
+  <p><a href="/?role={{ role }}">&larr; Back to Obligation Register</a></p>
+  <h1>{{ detail.document.doc_code }} — {{ detail.document.title }}</h1>
+  <div class="panel">
+    <p>
+      <strong>Issuer:</strong> {{ detail.document.issuer }} |
+      <strong>Access Level:</strong> <code>{{ detail.document.access_level }}</code> |
+      <strong>Effective:</strong> {{ detail.document.effective_date }} |
+      <strong>Extractor Status:</strong> <code>{{ detail.document.extractor_status }}</code>
+    </p>
+    {% if detail.document.injection_flagged %}
+      <p><span class="warn">SECURITY ALERT: Prompt injection detected and quarantined ({{ ", ".join(detail.document.injection_patterns) }})</span></p>
+    {% endif %}
+    {% if detail.document.extractor_error %}
+      <p><span class="warn">EXTRACTOR WARNING: {{ detail.document.extractor_error }}</span></p>
+    {% endif %}
+    <h2>Raw Source Text</h2>
+    <pre>{{ detail.document.content }}</pre>
+  </div>
+
+  <div class="panel">
+    <h2>Parsed Clauses &amp; Modality Classification</h2>
+    <table>
+      <thead><tr><th>Section</th><th>Modality</th><th>Offsets</th><th>Quarantined?</th><th>Exact Text</th></tr></thead>
+      <tbody>
+        {% for s in detail.sections %}
+        <tr>
+          <td>&sect;{{ s.section_ref }}</td>
+          <td><code>{{ s.modality }}</code></td>
+          <td><code>{{ s.start_offset }}..{{ s.end_offset }}</code></td>
+          <td>{{ "YES (Injection)" if s.is_injection else "No" }}</td>
+          <td>{{ s.text }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

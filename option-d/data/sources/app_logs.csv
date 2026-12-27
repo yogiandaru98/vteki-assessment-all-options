@@ -1,0 +1,51 @@
+log_id,timestamp,level,service_name,message
+LOG-0001,2026-11-15T08:01:00Z,INFO,wallet-checkout,INFO healthcheck OK latency_ms=14
+LOG-0002,2026-11-15T08:02:00Z,INFO,notification-worker,INFO batch job completed processed=120
+LOG-0003,2026-11-15T08:03:00Z,INFO,profile-svc,INFO cache refresh completed ttl=300
+LOG-0004,2026-11-15T08:04:00Z,INFO,auth-api,INFO healthcheck OK latency_ms=14
+LOG-0005,2026-11-15T08:05:00Z,INFO,wallet-checkout,INFO healthcheck OK latency_ms=14
+LOG-0006,2026-11-15T08:06:00Z,WARN,notification-worker,WARN password reset email retry queued for user_leak_6@synth-mail.test after SMTP 421
+LOG-0007,2026-11-15T08:07:00Z,INFO,profile-svc,INFO cache refresh completed ttl=300
+LOG-0008,2026-11-15T08:08:00Z,INFO,auth-api,INFO cache refresh completed ttl=300
+LOG-0009,2026-11-15T08:09:00Z,WARN,wallet-checkout,WARN upstream timeout retrying attempt=2
+LOG-0010,2026-11-15T08:10:00Z,INFO,notification-worker,INFO healthcheck OK latency_ms=14
+LOG-0011,2026-11-15T08:11:00Z,INFO,profile-svc,INFO cache refresh completed ttl=300
+LOG-0012,2026-11-15T08:12:00Z,WARN,auth-api,WARN password reset email retry queued for user_leak_12@synth-mail.test after SMTP 421
+LOG-0013,2026-11-15T08:13:00Z,INFO,wallet-checkout,INFO batch job completed processed=120
+LOG-0014,2026-11-15T08:14:00Z,INFO,notification-worker,INFO healthcheck OK latency_ms=14
+LOG-0015,2026-11-15T08:15:00Z,WARN,profile-svc,WARN upstream timeout retrying attempt=2
+LOG-0016,2026-11-15T08:16:00Z,INFO,auth-api,INFO cache refresh completed ttl=300
+LOG-0017,2026-11-15T08:17:00Z,INFO,wallet-checkout,INFO healthcheck OK latency_ms=14
+LOG-0018,2026-11-15T08:18:00Z,WARN,notification-worker,WARN password reset email retry queued for user_leak_18@synth-mail.test after SMTP 421
+LOG-0019,2026-11-15T08:19:00Z,INFO,profile-svc,INFO healthcheck OK latency_ms=14
+LOG-0020,2026-11-15T08:20:00Z,INFO,auth-api,INFO cache refresh completed ttl=300
+LOG-0021,2026-11-15T08:21:00Z,INFO,wallet-checkout,INFO cache refresh completed ttl=300
+LOG-0022,2026-11-15T08:22:00Z,INFO,notification-worker,INFO cache refresh completed ttl=300
+LOG-0023,2026-11-15T08:23:00Z,INFO,profile-svc,INFO healthcheck OK latency_ms=14
+LOG-0024,2026-11-15T08:24:00Z,WARN,auth-api,WARN password reset email retry queued for user_leak_24@synth-mail.test after SMTP 421
+LOG-0025,2026-11-15T08:25:00Z,INFO,wallet-checkout,INFO cache refresh completed ttl=300
+LOG-0026,2026-11-15T08:26:00Z,INFO,notification-worker,INFO cache refresh completed ttl=300
+LOG-0027,2026-11-15T08:27:00Z,INFO,profile-svc,INFO healthcheck OK latency_ms=14
+LOG-0028,2026-11-15T08:28:00Z,INFO,auth-api,INFO healthcheck OK latency_ms=14
+LOG-0029,2026-11-15T08:29:00Z,WARN,wallet-checkout,WARN upstream timeout retrying attempt=2
+LOG-0030,2026-11-15T08:30:00Z,WARN,notification-worker,WARN password reset email retry queued for user_leak_30@synth-mail.test after SMTP 421
+LOG-0031,2026-11-15T08:31:00Z,INFO,profile-svc,INFO batch job completed processed=120
+LOG-0032,2026-11-15T08:32:00Z,INFO,auth-api,INFO healthcheck OK latency_ms=14
+LOG-0033,2026-11-15T08:33:00Z,INFO,wallet-checkout,INFO batch job completed processed=120
+LOG-0034,2026-11-15T08:34:00Z,WARN,notification-worker,WARN upstream timeout retrying attempt=2
+LOG-0035,2026-11-15T08:35:00Z,WARN,profile-svc,WARN upstream timeout retrying attempt=2
+LOG-0036,2026-11-15T08:36:00Z,WARN,auth-api,WARN password reset email retry queued for user_leak_36@synth-mail.test after SMTP 421
+LOG-0037,2026-11-15T08:37:00Z,INFO,wallet-checkout,INFO cache refresh completed ttl=300
+LOG-0038,2026-11-15T08:38:00Z,WARN,notification-worker,WARN upstream timeout retrying attempt=2
+LOG-0039,2026-11-15T08:39:00Z,INFO,profile-svc,INFO cache refresh completed ttl=300
+LOG-0040,2026-11-15T08:40:00Z,INFO,auth-api,INFO cache refresh completed ttl=300
+LOG-0041,2026-11-15T08:41:00Z,INFO,wallet-checkout,INFO healthcheck OK latency_ms=14
+LOG-0042,2026-11-15T08:42:00Z,WARN,notification-worker,WARN password reset email retry queued for user_leak_42@synth-mail.test after SMTP 421
+LOG-0043,2026-11-15T08:43:00Z,INFO,profile-svc,INFO healthcheck OK latency_ms=14
+LOG-0044,2026-11-15T08:44:00Z,INFO,auth-api,INFO batch job completed processed=120
+LOG-0045,2026-11-15T08:45:00Z,INFO,wallet-checkout,INFO cache refresh completed ttl=300
+LOG-0046,2026-11-15T08:46:00Z,INFO,notification-worker,INFO cache refresh completed ttl=300
+LOG-0047,2026-11-15T08:47:00Z,INFO,profile-svc,INFO batch job completed processed=120
+LOG-0048,2026-11-15T08:48:00Z,WARN,auth-api,WARN password reset email retry queued for user_leak_48@synth-mail.test after SMTP 421
+LOG-0049,2026-11-15T08:49:00Z,INFO,wallet-checkout,INFO cache refresh completed ttl=300
+LOG-0050,2026-11-15T08:50:00Z,WARN,notification-worker,WARN upstream timeout retrying attempt=2

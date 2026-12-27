@@ -1,0 +1,876 @@
+{
+  "seed_and_ingest": {
+    "seed": 42,
+    "raw_counts": {
+      "raw_customers": 249,
+      "raw_devices": 232,
+      "raw_login_events": 1344,
+      "raw_transactions": 1210,
+      "raw_reviewed_outcomes": 36
+    },
+    "ingest_summary": {
+      "customers_loaded": 240,
+      "devices_loaded": 227,
+      "login_events_loaded": 1329,
+      "transactions_loaded": 1191,
+      "reviewed_outcomes_loaded": 36,
+      "duplicates_skipped": 37,
+      "records_quarantined": 11,
+      "quarantine_by_reason": {
+        "missing_or_invalid_customer_id": 2,
+        "invalid_timestamp": 2,
+        "missing_full_name": 1,
+        "missing_or_invalid_device_id": 2,
+        "unknown_customer_reference": 2,
+        "invalid_or_non_positive_amount": 1,
+        "invalid_tx_type": 1
+      },
+      "raw_dir": "/home/bard/vteki-assessment/option-a/data/raw",
+      "db_path": "/home/bard/vteki-assessment/option-a/data/option_a.db"
+    }
+  },
+  "quarantine_summary": {
+    "total_quarantined": 11,
+    "by_reason": {
+      "unknown_customer_reference": 2,
+      "missing_or_invalid_device_id": 2,
+      "missing_or_invalid_customer_id": 2,
+      "invalid_timestamp": 2,
+      "missing_full_name": 1,
+      "invalid_tx_type": 1,
+      "invalid_or_non_positive_amount": 1
+    },
+    "sample_quarantined_records": [
+      {
+        "id": 1,
+        "source_table": "customers",
+        "reason": "missing_or_invalid_customer_id",
+        "raw_payload": {
+          "created_at": "2026-10-01T00:00:00Z",
+          "customer_id": "",
+          "full_name": "Missing ID User",
+          "kyc_tier": "basic",
+          "legacy_blocked": "0"
+        },
+        "ingested_at": "2026-12-27T08:40:56Z"
+      },
+      {
+        "id": 2,
+        "source_table": "customers",
+        "reason": "invalid_timestamp",
+        "raw_payload": {
+          "created_at": "not-a-timestamp",
+          "customer_id": "CUST-8881",
+          "full_name": "Bad Date User",
+          "kyc_tier": "basic",
+          "legacy_blocked": "0"
+        },
+        "ingested_at": "2026-12-27T08:40:56Z"
+      },
+      {
+        "id": 3,
+        "source_table": "customers",
+        "reason": "missing_full_name",
+        "raw_payload": {
+          "created_at": "2026-10-05T00:00:00Z",
+          "customer_id": "CUST-8882",
+          "full_name": "",
+          "kyc_tier": "basic",
+          "legacy_blocked": "0"
+        },
+        "ingested_at": "2026-12-27T08:40:56Z"
+      },
+      {
+        "id": 4,
+        "source_table": "devices",
+        "reason": "missing_or_invalid_device_id",
+        "raw_payload": {
+          "device_id": "   ",
+          "device_type": "mobile",
+          "first_seen_at": "2026-10-01T00:00:00Z",
+          "os_family": "android"
+        },
+        "ingested_at": "2026-12-27T08:40:56Z"
+      },
+      {
+        "id": 5,
+        "source_table": "login_events",
+        "reason": "missing_or_invalid_customer_id",
+        "raw_payload": {
+          "customer_id": "",
+          "device_id": "DEV-0001",
+          "event_ts": "2026-10-10T10:00:00Z",
+          "ip_country": "ID",
+          "login_id": "LOG-99901",
+          "success": "1"
+        },
+        "ingested_at": "2026-12-27T08:40:56Z"
+      }
+    ]
+  },
+  "top5_rule_queue": [
+    {
+      "customer_id": "CUST-0204",
+      "full_name": "Maya Gunawan 204",
+      "kyc_tier": "basic",
+      "as_of": "2026-11-15T08:00:00Z",
+      "rule_score": 100.0,
+      "rule_rank": 1,
+      "rule_method_version": "rule-v1.0",
+      "anomaly_score": 72.12,
+      "anomaly_rank": 17,
+      "anomaly_method_version": "iforest-v1.0",
+      "primary_score": 100.0,
+      "primary_rank": 1,
+      "reason_codes": [
+        "HIGH_DEVICE_FANOUT",
+        "NEW_ACCOUNT_RAPID_TOPUPS",
+        "NEW_DEVICE_HIGH_VALUE_PURCHASE",
+        "SPEND_VELOCITY_SPIKE",
+        "VERY_NEW_ACCOUNT"
+      ],
+      "reasons": [
+        {
+          "code": "HIGH_DEVICE_FANOUT",
+          "points": 35,
+          "explanation": "Device shared across 7 accounts (strong multi-account ring indicator)."
+        },
+        {
+          "code": "NEW_ACCOUNT_RAPID_TOPUPS",
+          "points": 25,
+          "explanation": "4 small top-ups (<= IDR 100k) in 24h."
+        },
+        {
+          "code": "NEW_DEVICE_HIGH_VALUE_PURCHASE",
+          "points": 28,
+          "explanation": "First-time device followed by high-value purchase/transfer (>= IDR 2.5M) within 48h."
+        },
+        {
+          "code": "SPEND_VELOCITY_SPIKE",
+          "points": 14,
+          "explanation": "24h spend is 5.7x prior 7-day daily average."
+        },
+        {
+          "code": "VERY_NEW_ACCOUNT",
+          "points": 8,
+          "explanation": "Account is only 5.0 days old."
+        }
+      ],
+      "features": {
+        "account_age_days": 5.0,
+        "max_accounts_on_shared_device": 7,
+        "failed_logins_24h": 0,
+        "rapid_small_topups_24h": 4,
+        "new_device_then_high_purchase_48h": 1,
+        "failed_login_before_high_purchase_48h": 0,
+        "tx_velocity_7d_ratio": 5.7
+      },
+      "legacy_blocked_context": true,
+      "reviewed_outcome_context": "confirmed_fraud",
+      "reviewed_at_context": "2026-11-26T17:00:00Z"
+    },
+    {
+      "customer_id": "CUST-0205",
+      "full_name": "Putri Wijaya 205",
+      "kyc_tier": "basic",
+      "as_of": "2026-11-15T08:00:00Z",
+      "rule_score": 100.0,
+      "rule_rank": 2,
+      "rule_method_version": "rule-v1.0",
+      "anomaly_score": 46.48,
+      "anomaly_rank": 73,
+      "anomaly_method_version": "iforest-v1.0",
+      "primary_score": 100.0,
+      "primary_rank": 2,
+      "reason_codes": [
+        "HIGH_DEVICE_FANOUT",
+        "NEW_ACCOUNT_RAPID_TOPUPS",
+        "NEW_DEVICE_HIGH_VALUE_PURCHASE",
+        "SPEND_VELOCITY_SPIKE"
+      ],
+      "reasons": [
+        {
+          "code": "HIGH_DEVICE_FANOUT",
+          "points": 35,
+          "explanation": "Device shared across 7 accounts (strong multi-account ring indicator)."
+        },
+        {
+          "code": "NEW_ACCOUNT_RAPID_TOPUPS",
+          "points": 25,
+          "explanation": "4 small top-ups (<= IDR 100k) in 24h."
+        },
+        {
+          "code": "NEW_DEVICE_HIGH_VALUE_PURCHASE",
+          "points": 28,
+          "explanation": "First-time device followed by high-value purchase/transfer (>= IDR 2.5M) within 48h."
+        },
+        {
+          "code": "SPEND_VELOCITY_SPIKE",
+          "points": 14,
+          "explanation": "24h spend is 10.0x prior 7-day daily average."
+        }
+      ],
+      "features": {
+        "account_age_days": 8.0,
+        "max_accounts_on_shared_device": 7,
+        "failed_logins_24h": 0,
+        "rapid_small_topups_24h": 4,
+        "new_device_then_high_purchase_48h": 1,
+        "failed_login_before_high_purchase_48h": 0,
+        "tx_velocity_7d_ratio": 10.0
+      },
+      "legacy_blocked_context": false,
+      "reviewed_outcome_context": "confirmed_fraud",
+      "reviewed_at_context": "2026-11-21T18:00:00Z"
+    },
+    {
+      "customer_id": "CUST-0206",
+      "full_name": "Taufik Saputra 206",
+      "kyc_tier": "basic",
+      "as_of": "2026-11-15T08:00:00Z",
+      "rule_score": 100.0,
+      "rule_rank": 3,
+      "rule_method_version": "rule-v1.0",
+      "anomaly_score": 60.02,
+      "anomaly_rank": 32,
+      "anomaly_method_version": "iforest-v1.0",
+      "primary_score": 100.0,
+      "primary_rank": 3,
+      "reason_codes": [
+        "HIGH_DEVICE_FANOUT",
+        "NEW_ACCOUNT_RAPID_TOPUPS",
+        "NEW_DEVICE_HIGH_VALUE_PURCHASE",
+        "SPEND_VELOCITY_SPIKE",
+        "VERY_NEW_ACCOUNT"
+      ],
+      "reasons": [
+        {
+          "code": "HIGH_DEVICE_FANOUT",
+          "points": 35,
+          "explanation": "Device shared across 7 accounts (strong multi-account ring indicator)."
+        },
+        {
+          "code": "NEW_ACCOUNT_RAPID_TOPUPS",
+          "points": 25,
+          "explanation": "4 small top-ups (<= IDR 100k) in 24h."
+        },
+        {
+          "code": "NEW_DEVICE_HIGH_VALUE_PURCHASE",
+          "points": 28,
+          "explanation": "First-time device followed by high-value purchase/transfer (>= IDR 2.5M) within 48h."
+        },
+        {
+          "code": "SPEND_VELOCITY_SPIKE",
+          "points": 14,
+          "explanation": "24h spend is 9.3x prior 7-day daily average."
+        },
+        {
+          "code": "VERY_NEW_ACCOUNT",
+          "points": 8,
+          "explanation": "Account is only 5.0 days old."
+        }
+      ],
+      "features": {
+        "account_age_days": 5.0,
+        "max_accounts_on_shared_device": 7,
+        "failed_logins_24h": 0,
+        "rapid_small_topups_24h": 4,
+        "new_device_then_high_purchase_48h": 1,
+        "failed_login_before_high_purchase_48h": 0,
+        "tx_velocity_7d_ratio": 9.3
+      },
+      "legacy_blocked_context": true,
+      "reviewed_outcome_context": "confirmed_fraud",
+      "reviewed_at_context": "2026-11-22T17:00:00Z"
+    },
+    {
+      "customer_id": "CUST-0207",
+      "full_name": "Bima Rahmawati 207",
+      "kyc_tier": "basic",
+      "as_of": "2026-11-15T08:00:00Z",
+      "rule_score": 100.0,
+      "rule_rank": 4,
+      "rule_method_version": "rule-v1.0",
+      "anomaly_score": 68.45,
+      "anomaly_rank": 20,
+      "anomaly_method_version": "iforest-v1.0",
+      "primary_score": 100.0,
+      "primary_rank": 4,
+      "reason_codes": [
+        "HIGH_DEVICE_FANOUT",
+        "NEW_ACCOUNT_RAPID_TOPUPS",
+        "NEW_DEVICE_HIGH_VALUE_PURCHASE",
+        "SPEND_VELOCITY_SPIKE",
+        "VERY_NEW_ACCOUNT"
+      ],
+      "reasons": [
+        {
+          "code": "HIGH_DEVICE_FANOUT",
+          "points": 35,
+          "explanation": "Device shared across 7 accounts (strong multi-account ring indicator)."
+        },
+        {
+          "code": "NEW_ACCOUNT_RAPID_TOPUPS",
+          "points": 25,
+          "explanation": "4 small top-ups (<= IDR 100k) in 24h."
+        },
+        {
+          "code": "NEW_DEVICE_HIGH_VALUE_PURCHASE",
+          "points": 28,
+          "explanation": "First-time device followed by high-value purchase/transfer (>= IDR 2.5M) within 48h."
+        },
+        {
+          "code": "SPEND_VELOCITY_SPIKE",
+          "points": 14,
+          "explanation": "24h spend is 10.0x prior 7-day daily average."
+        },
+        {
+          "code": "VERY_NEW_ACCOUNT",
+          "points": 8,
+          "explanation": "Account is only 2.0 days old."
+        }
+      ],
+      "features": {
+        "account_age_days": 2.0,
+        "max_accounts_on_shared_device": 7,
+        "failed_logins_24h": 0,
+        "rapid_small_topups_24h": 4,
+        "new_device_then_high_purchase_48h": 1,
+        "failed_login_before_high_purchase_48h": 0,
+        "tx_velocity_7d_ratio": 10.0
+      },
+      "legacy_blocked_context": false,
+      "reviewed_outcome_context": "inconclusive",
+      "reviewed_at_context": "2026-11-26T14:00:00Z"
+    },
+    {
+      "customer_id": "CUST-0208",
+      "full_name": "Eko Pratama 208",
+      "kyc_tier": "basic",
+      "as_of": "2026-11-15T08:00:00Z",
+      "rule_score": 100.0,
+      "rule_rank": 5,
+      "rule_method_version": "rule-v1.0",
+      "anomaly_score": 81.07,
+      "anomaly_rank": 5,
+      "anomaly_method_version": "iforest-v1.0",
+      "primary_score": 100.0,
+      "primary_rank": 5,
+      "reason_codes": [
+        "HIGH_DEVICE_FANOUT",
+        "NEW_ACCOUNT_RAPID_TOPUPS",
+        "NEW_DEVICE_HIGH_VALUE_PURCHASE",
+        "SPEND_VELOCITY_SPIKE",
+        "VERY_NEW_ACCOUNT"
+      ],
+      "reasons": [
+        {
+          "code": "HIGH_DEVICE_FANOUT",
+          "points": 35,
+          "explanation": "Device shared across 7 accounts (strong multi-account ring indicator)."
+        },
+        {
+          "code": "NEW_ACCOUNT_RAPID_TOPUPS",
+          "points": 25,
+          "explanation": "6 small top-ups (<= IDR 100k) in 24h."
+        },
+        {
+          "code": "NEW_DEVICE_HIGH_VALUE_PURCHASE",
+          "points": 28,
+          "explanation": "First-time device followed by high-value purchase/transfer (>= IDR 2.5M) within 48h."
+        },
+        {
+          "code": "SPEND_VELOCITY_SPIKE",
+          "points": 14,
+          "explanation": "24h spend is 7.3x prior 7-day daily average."
+        },
+        {
+          "code": "VERY_NEW_ACCOUNT",
+          "points": 8,
+          "explanation": "Account is only 3.0 days old."
+        }
+      ],
+      "features": {
+        "account_age_days": 3.0,
+        "max_accounts_on_shared_device": 7,
+        "failed_logins_24h": 0,
+        "rapid_small_topups_24h": 6,
+        "new_device_then_high_purchase_48h": 1,
+        "failed_login_before_high_purchase_48h": 0,
+        "tx_velocity_7d_ratio": 7.31
+      },
+      "legacy_blocked_context": true,
+      "reviewed_outcome_context": "confirmed_fraud",
+      "reviewed_at_context": "2026-11-19T17:00:00Z"
+    }
+  ],
+  "top5_anomaly_queue": [
+    {
+      "customer_id": "CUST-0231",
+      "full_name": "Nadia Kusuma 231",
+      "kyc_tier": "verified",
+      "as_of": "2026-11-15T08:00:00Z",
+      "rule_score": 84.0,
+      "rule_rank": 25,
+      "rule_method_version": "rule-v1.0",
+      "anomaly_score": 100.0,
+      "anomaly_rank": 1,
+      "anomaly_method_version": "iforest-v1.0",
+      "primary_score": 100.0,
+      "primary_rank": 1,
+      "reason_codes": [
+        "NEW_DEVICE_HIGH_VALUE_PURCHASE",
+        "FAILED_LOGINS_BEFORE_HIGH_PURCHASE",
+        "FAILED_LOGIN_BURST_24H",
+        "SPEND_VELOCITY_SPIKE"
+      ],
+      "reasons": [
+        {
+          "code": "NEW_DEVICE_HIGH_VALUE_PURCHASE",
+          "points": 28,
+          "explanation": "First-time device followed by high-value purchase/transfer (>= IDR 2.5M) within 48h."
+        },
+        {
+          "code": "FAILED_LOGINS_BEFORE_HIGH_PURCHASE",
+          "points": 24,
+          "explanation": ">=2 failed logins preceded a high-value purchase (>= IDR 2.0M) within 48h."
+        },
+        {
+          "code": "FAILED_LOGIN_BURST_24H",
+          "points": 18,
+          "explanation": "5 failed logins in the last 24h."
+        },
+        {
+          "code": "SPEND_VELOCITY_SPIKE",
+          "points": 14,
+          "explanation": "24h spend is 10.0x prior 7-day daily average."
+        }
+      ],
+      "features": {
+        "account_age_days": 131.33,
+        "max_accounts_on_shared_device": 1,
+        "failed_logins_24h": 5,
+        "rapid_small_topups_24h": 0,
+        "new_device_then_high_purchase_48h": 1,
+        "failed_login_before_high_purchase_48h": 1,
+        "tx_velocity_7d_ratio": 10.0
+      },
+      "legacy_blocked_context": true,
+      "reviewed_outcome_context": null,
+      "reviewed_at_context": null
+    },
+    {
+      "customer_id": "CUST-0233",
+      "full_name": "Utami Permata 233",
+      "kyc_tier": "verified",
+      "as_of": "2026-11-15T08:00:00Z",
+      "rule_score": 84.0,
+      "rule_rank": 26,
+      "rule_method_version": "rule-v1.0",
+      "anomaly_score": 100.0,
+      "anomaly_rank": 2,
+      "anomaly_method_version": "iforest-v1.0",
+      "primary_score": 100.0,
+      "primary_rank": 2,
+      "reason_codes": [
+        "NEW_DEVICE_HIGH_VALUE_PURCHASE",
+        "FAILED_LOGINS_BEFORE_HIGH_PURCHASE",
+        "FAILED_LOGIN_BURST_24H",
+        "SPEND_VELOCITY_SPIKE"
+      ],
+      "reasons": [
+        {
+          "code": "NEW_DEVICE_HIGH_VALUE_PURCHASE",
+          "points": 28,
+          "explanation": "First-time device followed by high-value purchase/transfer (>= IDR 2.5M) within 48h."
+        },
+        {
+          "code": "FAILED_LOGINS_BEFORE_HIGH_PURCHASE",
+          "points": 24,
+          "explanation": ">=2 failed logins preceded a high-value purchase (>= IDR 2.0M) within 48h."
+        },
+        {
+          "code": "FAILED_LOGIN_BURST_24H",
+          "points": 18,
+          "explanation": "5 failed logins in the last 24h."
+        },
+        {
+          "code": "SPEND_VELOCITY_SPIKE",
+          "points": 14,
+          "explanation": "24h spend is 10.0x prior 7-day daily average."
+        }
+      ],
+      "features": {
+        "account_age_days": 173.33,
+        "max_accounts_on_shared_device": 1,
+        "failed_logins_24h": 5,
+        "rapid_small_topups_24h": 0,
+        "new_device_then_high_purchase_48h": 1,
+        "failed_login_before_high_purchase_48h": 1,
+        "tx_velocity_7d_ratio": 10.0
+      },
+      "legacy_blocked_context": false,
+      "reviewed_outcome_context": null,
+      "reviewed_at_context": null
+    },
+    {
+      "customer_id": "CUST-0238",
+      "full_name": "Oki Saputra 238",
+      "kyc_tier": "verified",
+      "as_of": "2026-11-15T08:00:00Z",
+      "rule_score": 84.0,
+      "rule_rank": 28,
+      "rule_method_version": "rule-v1.0",
+      "anomaly_score": 100.0,
+      "anomaly_rank": 3,
+      "anomaly_method_version": "iforest-v1.0",
+      "primary_score": 100.0,
+      "primary_rank": 3,
+      "reason_codes": [
+        "NEW_DEVICE_HIGH_VALUE_PURCHASE",
+        "FAILED_LOGINS_BEFORE_HIGH_PURCHASE",
+        "FAILED_LOGIN_BURST_24H",
+        "SPEND_VELOCITY_SPIKE"
+      ],
+      "reasons": [
+        {
+          "code": "NEW_DEVICE_HIGH_VALUE_PURCHASE",
+          "points": 28,
+          "explanation": "First-time device followed by high-value purchase/transfer (>= IDR 2.5M) within 48h."
+        },
+        {
+          "code": "FAILED_LOGINS_BEFORE_HIGH_PURCHASE",
+          "points": 24,
+          "explanation": ">=2 failed logins preceded a high-value purchase (>= IDR 2.0M) within 48h."
+        },
+        {
+          "code": "FAILED_LOGIN_BURST_24H",
+          "points": 18,
+          "explanation": "5 failed logins in the last 24h."
+        },
+        {
+          "code": "SPEND_VELOCITY_SPIKE",
+          "points": 14,
+          "explanation": "24h spend is 10.0x prior 7-day daily average."
+        }
+      ],
+      "features": {
+        "account_age_days": 120.33,
+        "max_accounts_on_shared_device": 1,
+        "failed_logins_24h": 5,
+        "rapid_small_topups_24h": 0,
+        "new_device_then_high_purchase_48h": 1,
+        "failed_login_before_high_purchase_48h": 1,
+        "tx_velocity_7d_ratio": 10.0
+      },
+      "legacy_blocked_context": false,
+      "reviewed_outcome_context": null,
+      "reviewed_at_context": null
+    },
+    {
+      "customer_id": "CUST-0219",
+      "full_name": "Sinta Lestari 219",
+      "kyc_tier": "basic",
+      "as_of": "2026-11-15T08:00:00Z",
+      "rule_score": 100.0,
+      "rule_rank": 16,
+      "rule_method_version": "rule-v1.0",
+      "anomaly_score": 83.84,
+      "anomaly_rank": 4,
+      "anomaly_method_version": "iforest-v1.0",
+      "primary_score": 83.84,
+      "primary_rank": 4,
+      "reason_codes": [
+        "HIGH_DEVICE_FANOUT",
+        "NEW_ACCOUNT_RAPID_TOPUPS",
+        "NEW_DEVICE_HIGH_VALUE_PURCHASE",
+        "SPEND_VELOCITY_SPIKE"
+      ],
+      "reasons": [
+        {
+          "code": "HIGH_DEVICE_FANOUT",
+          "points": 35,
+          "explanation": "Device shared across 7 accounts (strong multi-account ring indicator)."
+        },
+        {
+          "code": "NEW_ACCOUNT_RAPID_TOPUPS",
+          "points": 25,
+          "explanation": "6 small top-ups (<= IDR 100k) in 24h."
+        },
+        {
+          "code": "NEW_DEVICE_HIGH_VALUE_PURCHASE",
+          "points": 28,
+          "explanation": "First-time device followed by high-value purchase/transfer (>= IDR 2.5M) within 48h."
+        },
+        {
+          "code": "SPEND_VELOCITY_SPIKE",
+          "points": 14,
+          "explanation": "24h spend is 6.2x prior 7-day daily average."
+        }
+      ],
+      "features": {
+        "account_age_days": 8.0,
+        "max_accounts_on_shared_device": 7,
+        "failed_logins_24h": 0,
+        "rapid_small_topups_24h": 6,
+        "new_device_then_high_purchase_48h": 1,
+        "failed_login_before_high_purchase_48h": 0,
+        "tx_velocity_7d_ratio": 6.22
+      },
+      "legacy_blocked_context": false,
+      "reviewed_outcome_context": "confirmed_fraud",
+      "reviewed_at_context": "2026-11-27T15:00:00Z"
+    },
+    {
+      "customer_id": "CUST-0208",
+      "full_name": "Eko Pratama 208",
+      "kyc_tier": "basic",
+      "as_of": "2026-11-15T08:00:00Z",
+      "rule_score": 100.0,
+      "rule_rank": 5,
+      "rule_method_version": "rule-v1.0",
+      "anomaly_score": 81.07,
+      "anomaly_rank": 5,
+      "anomaly_method_version": "iforest-v1.0",
+      "primary_score": 81.07,
+      "primary_rank": 5,
+      "reason_codes": [
+        "HIGH_DEVICE_FANOUT",
+        "NEW_ACCOUNT_RAPID_TOPUPS",
+        "NEW_DEVICE_HIGH_VALUE_PURCHASE",
+        "SPEND_VELOCITY_SPIKE",
+        "VERY_NEW_ACCOUNT"
+      ],
+      "reasons": [
+        {
+          "code": "HIGH_DEVICE_FANOUT",
+          "points": 35,
+          "explanation": "Device shared across 7 accounts (strong multi-account ring indicator)."
+        },
+        {
+          "code": "NEW_ACCOUNT_RAPID_TOPUPS",
+          "points": 25,
+          "explanation": "6 small top-ups (<= IDR 100k) in 24h."
+        },
+        {
+          "code": "NEW_DEVICE_HIGH_VALUE_PURCHASE",
+          "points": 28,
+          "explanation": "First-time device followed by high-value purchase/transfer (>= IDR 2.5M) within 48h."
+        },
+        {
+          "code": "SPEND_VELOCITY_SPIKE",
+          "points": 14,
+          "explanation": "24h spend is 7.3x prior 7-day daily average."
+        },
+        {
+          "code": "VERY_NEW_ACCOUNT",
+          "points": 8,
+          "explanation": "Account is only 3.0 days old."
+        }
+      ],
+      "features": {
+        "account_age_days": 3.0,
+        "max_accounts_on_shared_device": 7,
+        "failed_logins_24h": 0,
+        "rapid_small_topups_24h": 6,
+        "new_device_then_high_purchase_48h": 1,
+        "failed_login_before_high_purchase_48h": 0,
+        "tx_velocity_7d_ratio": 7.31
+      },
+      "legacy_blocked_context": true,
+      "reviewed_outcome_context": "confirmed_fraud",
+      "reviewed_at_context": "2026-11-19T17:00:00Z"
+    }
+  ],
+  "method_comparison": {
+    "as_of": "2026-11-15T08:00:00Z",
+    "active_customers_scored": 240,
+    "top_k": 20,
+    "top_k_overlap_count": 12,
+    "top_k_overlap_pct": 60.0,
+    "spearman_rank_correlation": 0.6131,
+    "rule_only_top_k": [
+      "CUST-0205",
+      "CUST-0206",
+      "CUST-0209",
+      "CUST-0210",
+      "CUST-0211",
+      "CUST-0212",
+      "CUST-0217",
+      "CUST-0220"
+    ],
+    "anomaly_only_top_k": [
+      "CUST-0227",
+      "CUST-0229",
+      "CUST-0230",
+      "CUST-0231",
+      "CUST-0233",
+      "CUST-0237",
+      "CUST-0238",
+      "CUST-0240"
+    ]
+  },
+  "evaluation_and_label_diagnostics": {
+    "as_of": "2026-11-15T08:00:00Z",
+    "method_comparison": {
+      "as_of": "2026-11-15T08:00:00Z",
+      "active_customers_scored": 240,
+      "top_k": 20,
+      "top_k_overlap_count": 12,
+      "top_k_overlap_pct": 60.0,
+      "spearman_rank_correlation": 0.6131,
+      "rule_only_top_k": [
+        "CUST-0205",
+        "CUST-0206",
+        "CUST-0209",
+        "CUST-0210",
+        "CUST-0211",
+        "CUST-0212",
+        "CUST-0217",
+        "CUST-0220"
+      ],
+      "anomaly_only_top_k": [
+        "CUST-0227",
+        "CUST-0229",
+        "CUST-0230",
+        "CUST-0231",
+        "CUST-0233",
+        "CUST-0237",
+        "CUST-0238",
+        "CUST-0240"
+      ]
+    },
+    "label_diagnostics": {
+      "total_customers_scored": 240,
+      "legacy_blocked_count": 35,
+      "reviewed_outcomes_total": 36,
+      "reviewed_outcomes_post_dated_after_as_of": 36,
+      "reviewed_outcomes_biased_toward_legacy_blocked": 24,
+      "reviewed_outcome_distribution": {
+        "confirmed_legitimate": 17,
+        "inconclusive": 4,
+        "confirmed_fraud": 15
+      },
+      "top20_rule_reviewed_subset_counts": {
+        "confirmed_fraud": 13,
+        "inconclusive": 3
+      },
+      "top20_anomaly_reviewed_subset_counts": {
+        "confirmed_fraud": 9,
+        "inconclusive": 1
+      }
+    },
+    "feature_documentation": [
+      {
+        "name": "account_age_days",
+        "window": "as_of - created_at",
+        "description": "Days elapsed since customer registration as of `as_of`. Newly registered accounts carry higher early-stage abuse risk."
+      },
+      {
+        "name": "max_accounts_on_shared_device",
+        "window": "<= as_of",
+        "description": "Maximum number of distinct customer accounts observed on any device used by this customer on or before `as_of`. Distinguishes family sharing (2-3 accounts) from fraud rings (>=5 accounts)."
+      },
+      {
+        "name": "failed_logins_24h",
+        "window": "(as_of - 24h, as_of]",
+        "description": "Count of failed login attempts by this customer in the 24 hours immediately preceding `as_of`."
+      },
+      {
+        "name": "rapid_small_topups_24h",
+        "window": "(as_of - 24h, as_of]",
+        "description": "Count of small top-up transactions (<= IDR 100,000) in the 24 hours preceding `as_of`, capturing card/wallet testing bursts."
+      },
+      {
+        "name": "new_device_then_high_purchase_48h",
+        "window": "(as_of - 48h, as_of]",
+        "description": "1 if a device appeared for the first time on this account within 48h before `as_of` AND a high-value purchase/transfer (>= IDR 2,500,000) followed at or after that login (<= as_of)."
+      },
+      {
+        "name": "failed_login_before_high_purchase_48h",
+        "window": "(as_of - 48h, as_of]",
+        "description": "1 if >= 2 failed logins occurred within 48h before `as_of` strictly before a high-value purchase/transfer (>= IDR 2,000,000)."
+      },
+      {
+        "name": "tx_velocity_7d_ratio",
+        "window": "24h spend vs prior 7d avg daily spend (<= as_of)",
+        "description": "Ratio of customer's spend in the last 24h to their prior 7-day average daily spend (capped at 10.0), highlighting sudden cash-out spikes."
+      }
+    ],
+    "honest_claim_statement": "This risk score prioritizes human review as of the selected timestamp; it is NOT proof of fraud. No reliable ground-truth fraud labels exist: `legacy_blocked` reflects an old heuristic (with known false positives on family-shared devices and false negatives on novel rings), and `reviewed_outcomes` are scarce, heavily biased toward legacy-blocked accounts, and post-dated after the event window. Neither field is used to compute scores, and population-wide fraud precision/recall cannot be claimed."
+  },
+  "family_vs_suspect_comparison": {
+    "family_shared_sample_CUST_0186": {
+      "rule_score": 0.0,
+      "anomaly_score": 50.31,
+      "features": {
+        "account_age_days": 201.33,
+        "max_accounts_on_shared_device": 3,
+        "failed_logins_24h": 0,
+        "rapid_small_topups_24h": 0,
+        "new_device_then_high_purchase_48h": 0,
+        "failed_login_before_high_purchase_48h": 0,
+        "tx_velocity_7d_ratio": 0.0
+      },
+      "reason_codes": [
+        "NO_HIGH_RISK_SIGNALS"
+      ],
+      "legacy_blocked_context": true
+    },
+    "top_suspect": {
+      "customer_id": "CUST-0204",
+      "rule_score": 100.0,
+      "anomaly_score": 72.12,
+      "features": {
+        "account_age_days": 5.0,
+        "max_accounts_on_shared_device": 7,
+        "failed_logins_24h": 0,
+        "rapid_small_topups_24h": 4,
+        "new_device_then_high_purchase_48h": 1,
+        "failed_login_before_high_purchase_48h": 0,
+        "tx_velocity_7d_ratio": 5.7
+      },
+      "reason_codes": [
+        "HIGH_DEVICE_FANOUT",
+        "NEW_ACCOUNT_RAPID_TOPUPS",
+        "NEW_DEVICE_HIGH_VALUE_PURCHASE",
+        "SPEND_VELOCITY_SPIKE",
+        "VERY_NEW_ACCOUNT"
+      ],
+      "legacy_blocked_context": true
+    }
+  },
+  "temporal_leakage_demonstration_CUST_0001": {
+    "as_of_2026_11_15": {
+      "rule_score": 0.0,
+      "features": {
+        "account_age_days": 135.33,
+        "max_accounts_on_shared_device": 1,
+        "failed_logins_24h": 0,
+        "rapid_small_topups_24h": 0,
+        "new_device_then_high_purchase_48h": 0,
+        "failed_login_before_high_purchase_48h": 0,
+        "tx_velocity_7d_ratio": 0.0
+      }
+    },
+    "as_of_2026_11_17_after_future_attack": {
+      "rule_score": 100.0,
+      "features": {
+        "account_age_days": 137.5,
+        "max_accounts_on_shared_device": 1,
+        "failed_logins_24h": 5,
+        "rapid_small_topups_24h": 5,
+        "new_device_then_high_purchase_48h": 1,
+        "failed_login_before_high_purchase_48h": 1,
+        "tx_velocity_7d_ratio": 10.0
+      },
+      "reason_codes": [
+        "RAPID_SMALL_TOPUPS_24H",
+        "NEW_DEVICE_HIGH_VALUE_PURCHASE",
+        "FAILED_LOGINS_BEFORE_HIGH_PURCHASE",
+        "FAILED_LOGIN_BURST_24H",
+        "SPEND_VELOCITY_SPIKE"
+      ]
+    }
+  }
+}

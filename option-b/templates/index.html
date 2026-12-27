@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Option B — Regulatory &amp; Document Intelligence</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 24px; color: #1f2937; background: #f8fafc; }
+    h1, h2 { margin-top: 0; }
+    .panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 18px; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 900px) { .grid2 { grid-template-columns: 1fr; } }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+    th { background: #f1f5f9; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+    .public { background: #dcfce7; color: #166534; }
+    .internal { background: #fef3c7; color: #92400e; }
+    .restricted { background: #fee2e2; color: #991b1b; }
+    .obligation { background: #dbeafe; color: #1e40af; }
+    .prohibition { background: #fce7f3; color: #9d174d; }
+    .warn { background: #fecaca; color: #7f1d1d; padding: 2px 6px; border-radius: 4px; font-size: 11px; font-weight: 700; }
+    .msg { background: #dcfce7; border: 1px solid #86efac; padding: 10px; border-radius: 6px; margin-bottom: 14px; }
+    .err { background: #fee2e2; border: 1px solid #fca5a5; padding: 10px; border-radius: 6px; margin-bottom: 14px; }
+    mark { background: #fef08a; padding: 1px 2px; border-radius: 2px; }
+    input, select, textarea, button { padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 14px; }
+    button { background: #0f172a; color: #fff; cursor: pointer; border: none; }
+    .cite { border-left: 3px solid #2563eb; padding-left: 10px; margin: 8px 0; background: #f8fafc; padding: 8px 10px; }
+  </style>
+</head>
+<body>
+  <h1>Option B — Regulatory Obligation Register &amp; Role-Aware Q&amp;A</h1>
+  <p>Access control is enforced at retrieval time in SQLite before content is ranked or answered. Active role: <strong>{{ role }}</strong> (allowed levels: <code>{{ ", ".join(allowed_levels) }}</code>)</p>
+
+  {% if message %}<div class="msg">{{ message }}</div>{% endif %}
+  {% if error %}<div class="err">{{ error }}</div>{% endif %}
+
+  <div class="panel">
+    <form method="get" action="/" style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+      <label><strong>Act as Role:</strong></label>
+      <select name="role">
+        {% for r in ["viewer", "analyst", "compliance_officer"] %}
+        <option value="{{ r }}" {% if role == r %}selected{% endif %}>{{ r }}</option>
+        {% endfor %}
+      </select>
+      <select name="doc_code">
+        <option value="">All Accessible Documents</option>
+        {% for d in documents %}
+        <option value="{{ d.doc_code }}" {% if selected_doc_code == d.doc_code %}selected{% endif %}>{{ d.doc_code }} ({{ d.access_level }})</option>
+        {% endfor %}
+      </select>
+      <button type="submit">Switch Role / Filter</button>
+    </form>
+  </div>
+
+  <div class="grid2">
+    <div class="panel">
+      <h2>Grounded Q&amp;A (Role: {{ role }})</h2>
+      <form method="get" action="/" style="display:grid; gap:8px;">
+        <input type="hidden" name="role" value="{{ role }}" />
+        <input name="question" value="{{ question }}" placeholder="e.g. When must data breaches be reported? Or ask about AML escalation..." required />
+        <button type="submit">Ask Grounded Question</button>
+      </form>
+      {% if qa_result %}
+        <div style="margin-top:12px;">
+          <p><strong>Status:</strong> <code>{{ qa_result.status }}</code></p>
+          <p>{{ qa_result.answer }}</p>
+          {% for note in qa_result.security_notes %}
+            <p><span class="warn">SECURITY NOTE</span> {{ note }}</p>
+          {% endfor %}
+          {% if qa_result.citations %}
+            <h3>Verified Source Citations</h3>
+            {% for c in qa_result.citations %}
+            <div class="cite">
+              <strong>{{ c.doc_code }} &sect;{{ c.section_ref }}</strong>
+              <span class="badge {{ c.access_level }}">{{ c.access_level }}</span>
+              <small>(offsets {{ c.start_offset }}..{{ c.end_offset }}, score {{ c.relevance_score }})</small><br/>
+              {{ c.exact_wording }}
+            </div>
+            {% endfor %}
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="panel">
+      <h2>Accessible Documents ({{ documents | length }})</h2>
+      <table>
+        <thead><tr><th>Code</th><th>Title</th><th>Access</th><th>Obligations</th><th>Status</th></tr></thead>
+        <tbody>
+          {% for d in documents %}
+          <tr>
+            <td><a href="/documents/{{ d.doc_code }}?role={{ role }}"><code>{{ d.doc_code }}</code></a></td>
+            <td>
+              {{ d.title }}
+              {% if d.injection_flagged %}<br/><span class="warn">PROMPT INJECTION QUARANTINED</span>{% endif %}
+            </td>
+            <td><span class="badge {{ d.access_level }}">{{ d.access_level }}</span></td>
+            <td>{{ d.obligation_count }}</td>
+            <td><code>{{ d.extractor_status }}</code></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Obligation Register ({{ obligations | length }} mandatory items)</h2>
+    <p><small>Only mandatory obligations (<em>must / shall</em>) and prohibitions (<em>must not / shall not</em>) are listed. Permissions (<em>may</em>) and guidance (<em>should</em>) are excluded.</small></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Document / Section</th>
+          <th>Modality</th>
+          <th>Exact Source Wording (Highlighted via Offsets)</th>
+          <th>Deadline</th>
+          <th>Confidence</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for o in obligations %}
+        <tr>
+          <td>
+            <a href="/documents/{{ o.doc_code }}?role={{ role }}"><code>{{ o.doc_code }}</code></a> &sect;{{ o.section_ref }}<br/>
+            <span class="badge {{ o.access_level }}">{{ o.access_level }}</span>
+          </td>
+          <td><span class="badge {{ o.modality }}">{{ o.modality }}</span></td>
+          <td>
+            <small style="color:#64748b;">...{{ o.source_before }}</small><mark>{{ o.exact_wording }}</mark><small style="color:#64748b;">{{ o.source_after }}...</small><br/>
+            <small>offsets: <code>{{ o.start_offset }}..{{ o.end_offset }}</code> | verified: <strong>{{ o.offset_verified }}</strong></small>
+          </td>
+          <td>
+            {% if o.deadline_raw %}
+              <strong>{{ o.deadline_raw }}</strong><br/><small><code>{{ o.deadline_normalized }}</code></small>
+            {% else %}-{% endif %}
+          </td>
+          <td>
+            {{ o.confidence }}
+            {% if o.uncertainty_note %}<br/><small>{{ o.uncertainty_note }}</small>{% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="panel">
+    <h2>Recent Q&amp;A Audit Log</h2>
+    <table>
+      <thead><tr><th>When (UTC)</th><th>Role</th><th>Allowed Scope</th><th>Question</th><th>Status</th><th>Cited Docs</th></tr></thead>
+      <tbody>
+        {% for a in audit_logs %}
+        <tr>
+          <td><code>{{ a.created_at }}</code></td>
+          <td>{{ a.role }}</td>
+          <td><code>{{ ", ".join(a.allowed_levels) }}</code></td>
+          <td>{{ a.question }}</td>
+          <td><code>{{ a.status }}</code></td>
+          <td>{{ ", ".join(a.cited_doc_codes) if a.cited_doc_codes else "-" }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

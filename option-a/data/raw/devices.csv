@@ -1,0 +1,233 @@
+device_id,device_type,os_family,first_seen_at
+DEV-FAM-01,mobile,android,2026-06-17T00:00:00Z
+DEV-FAM-02,mobile,android,2026-06-17T00:00:00Z
+DEV-FAM-03,tablet,android,2026/06/17 00:00:00
+DEV-FAM-04,tablet,android,2026/06/17 00:00:00
+DEV-FAM-05,mobile,android,2026-06-17T00:00:00Z
+DEV-FAM-06,mobile,android,2026-06-17T00:00:00Z
+DEV-RING-01,mobile,android,2026-11-05T08:00:00Z
+DEV-RING-02,mobile,android,2026-11-05T08:00:00Z
+DEV-RING-03,mobile,android,2026-11-05T08:00:00Z
+DEV-0001,mobile,ios,2026-07-03T00:00:00Z
+DEV-0002,mobile,android,2026/04/18 00:00:00
+DEV-0003,mobile,ios,2026/02/19 00:00:00
+DEV-0004,mobile,ios,2026-06-19T00:00:00Z
+DEV-0005,mobile,android,2026-04-28T00:00:00Z
+DEV-0006,mobile,android,12/05/2026 00:00:00
+DEV-0007,mobile,ios,2026/08/25 00:00:00
+DEV-0008,mobile,ios,22/06/2026 00:00:00
+DEV-0009,mobile,android,28/06/2026 00:00:00
+DEV-0010,mobile,ios,20/02/2026 00:00:00
+DEV-0011,mobile,android,17/07/2026 00:00:00
+DEV-0012,mobile,ios,2026/08/23 00:00:00
+DEV-0013,mobile,android,05/05/2026 00:00:00
+DEV-0014,mobile,ios,2026/05/26 00:00:00
+DEV-0015,mobile,ios,2026/04/30 00:00:00
+DEV-0016,mobile,ios,2026/03/19 00:00:00
+DEV-0017,mobile,ios,27/03/2026 00:00:00
+DEV-0018,mobile,android,16/03/2026 00:00:00
+DEV-0019,mobile,ios,2026-08-02T00:00:00Z
+DEV-0020,mobile,ios,2026/05/28 00:00:00
+DEV-0021,mobile,android,2026/07/29 00:00:00
+DEV-0022,mobile,android,27/03/2026 00:00:00
+DEV-0023,mobile,ios,12/06/2026 00:00:00
+DEV-0024,mobile,ios,23/08/2026 00:00:00
+DEV-0025,mobile,ios,2026-03-03T00:00:00Z
+DEV-0026,mobile,ios,26/04/2026 00:00:00
+DEV-0027,mobile,ios,2026/05/23 00:00:00
+DEV-0028,mobile,ios,2026/06/04 00:00:00
+DEV-0029,mobile,android,18/06/2026 00:00:00
+DEV-0030,mobile,ios,2026-04-19T00:00:00Z
+DEV-0031,mobile,ios,2026-04-15T00:00:00Z
+DEV-0032,mobile,ios,2026/03/13 00:00:00
+DEV-0033,mobile,ios,2026-02-09T00:00:00Z
+DEV-0034,mobile,ios,17/03/2026 00:00:00
+DEV-0035,mobile,android,11/04/2026 00:00:00
+DEV-0036,mobile,android,2026/05/30 00:00:00
+DEV-0037,mobile,android,2026-04-30T00:00:00Z
+DEV-0038,mobile,android,2026/06/03 00:00:00
+DEV-0039,mobile,android,16/08/2026 00:00:00
+DEV-0040,mobile,ios,2026-07-29T00:00:00Z
+DEV-0041,mobile,ios,2026-04-18T00:00:00Z
+DEV-0042,mobile,android,2026-08-20T00:00:00Z
+DEV-0043,mobile,android,26/02/2026 00:00:00
+DEV-0044,mobile,ios,2026-08-26T00:00:00Z
+DEV-0045,mobile,android,2026/02/10 00:00:00
+DEV-0046,mobile,ios,2026-04-27T00:00:00Z
+DEV-0047,mobile,ios,2026/07/02 00:00:00
+DEV-0048,mobile,ios,29/03/2026 00:00:00
+DEV-0049,mobile,ios,2026/05/02 00:00:00
+DEV-0050,mobile,android,2026-03-18T00:00:00Z
+DEV-0051,mobile,android,09/07/2026 00:00:00
+DEV-0052,mobile,ios,2026/03/02 00:00:00
+DEV-0053,mobile,ios,20/03/2026 00:00:00
+DEV-0054,mobile,android,27/05/2026 00:00:00
+DEV-0055,mobile,ios,2026/05/08 00:00:00
+DEV-0056,mobile,android,2026/03/10 00:00:00
+DEV-0057,mobile,android,2026/08/15 00:00:00
+DEV-0058,mobile,ios,06/08/2026 00:00:00
+DEV-0059,mobile,android,2026/05/30 00:00:00
+DEV-0060,mobile,android,2026-08-26T00:00:00Z
+DEV-0061,mobile,android,2026/03/29 00:00:00
+DEV-0062,mobile,ios,17/07/2026 00:00:00
+DEV-0063,mobile,ios,2026-05-07T00:00:00Z
+DEV-0064,mobile,android,2026/02/14 00:00:00
+DEV-0065,mobile,ios,30/03/2026 00:00:00
+DEV-0066,mobile,ios,09/03/2026 00:00:00
+DEV-0067,mobile,android,2026/06/16 00:00:00
+DEV-0068,mobile,ios,2026/08/15 00:00:00
+DEV-0069,mobile,ios,24/04/2026 00:00:00
+DEV-0070,mobile,android,29/08/2026 00:00:00
+DEV-0071,mobile,android,28/08/2026 00:00:00
+DEV-0072,mobile,android,2026/06/08 00:00:00
+DEV-0073,mobile,ios,2026/02/19 00:00:00
+DEV-0074,mobile,ios,2026/07/17 00:00:00
+DEV-0075,mobile,ios,2026/05/17 00:00:00
+DEV-0076,mobile,ios,2026-04-26T00:00:00Z
+DEV-0077,mobile,android,2026/02/19 00:00:00
+DEV-0078,mobile,android,03/08/2026 00:00:00
+DEV-0079,mobile,android,2026/06/27 00:00:00
+DEV-0080,mobile,android,01/07/2026 00:00:00
+DEV-0081,mobile,ios,17/03/2026 00:00:00
+DEV-0082,mobile,android,22/08/2026 00:00:00
+DEV-0083,mobile,ios,2026/03/07 00:00:00
+DEV-0084,mobile,ios,2026-04-02T00:00:00Z
+DEV-0085,mobile,android,20/02/2026 00:00:00
+DEV-0086,mobile,android,2026-03-03T00:00:00Z
+DEV-0087,mobile,ios,29/05/2026 00:00:00
+DEV-0088,mobile,android,07/03/2026 00:00:00
+DEV-0089,mobile,android,2026/07/15 00:00:00
+DEV-0090,mobile,ios,2026-05-30T00:00:00Z
+DEV-0091,mobile,ios,10/04/2026 00:00:00
+DEV-0092,mobile,ios,06/04/2026 00:00:00
+DEV-0093,mobile,ios,21/06/2026 00:00:00
+DEV-0094,mobile,android,2026-02-26T00:00:00Z
+DEV-0095,mobile,ios,2026-05-19T00:00:00Z
+DEV-0096,mobile,android,2026/02/21 00:00:00
+DEV-0097,mobile,android,14/03/2026 00:00:00
+DEV-0098,mobile,android,2026-07-01T00:00:00Z
+DEV-0099,mobile,android,2026/06/26 00:00:00
+DEV-0100,mobile,ios,2026-06-30T00:00:00Z
+DEV-0101,mobile,ios,2026-07-22T00:00:00Z
+DEV-0102,mobile,android,2026-06-15T00:00:00Z
+DEV-0103,mobile,ios,2026-08-17T00:00:00Z
+DEV-0104,mobile,android,02/05/2026 00:00:00
+DEV-0105,mobile,ios,2026-04-17T00:00:00Z
+DEV-0106,mobile,ios,2026/02/12 00:00:00
+DEV-0107,mobile,android,15/07/2026 00:00:00
+DEV-0108,mobile,android,2026/06/17 00:00:00
+DEV-0109,mobile,ios,20/02/2026 00:00:00
+DEV-0110,mobile,ios,2026/05/25 00:00:00
+DEV-0111,mobile,android,25/05/2026 00:00:00
+DEV-0112,mobile,android,07/07/2026 00:00:00
+DEV-0113,mobile,android,2026/04/16 00:00:00
+DEV-0114,mobile,android,11/08/2026 00:00:00
+DEV-0115,mobile,ios,2026/06/15 00:00:00
+DEV-0116,mobile,ios,18/02/2026 00:00:00
+DEV-0117,mobile,android,2026-03-05T00:00:00Z
+DEV-0118,mobile,ios,2026-06-18T00:00:00Z
+DEV-0119,mobile,ios,09/02/2026 00:00:00
+DEV-0120,mobile,android,2026/05/15 00:00:00
+DEV-0121,mobile,ios,16/05/2026 00:00:00
+DEV-0122,mobile,ios,2026-07-08T00:00:00Z
+DEV-0123,mobile,android,23/04/2026 00:00:00
+DEV-0124,mobile,android,2026-03-23T00:00:00Z
+DEV-0125,mobile,ios,2026-06-01T00:00:00Z
+DEV-0126,mobile,android,2026-07-21T00:00:00Z
+DEV-0127,mobile,ios,13/02/2026 00:00:00
+DEV-0128,mobile,ios,2026/08/29 00:00:00
+DEV-0129,mobile,android,27/02/2026 00:00:00
+DEV-0130,mobile,android,2026/08/21 00:00:00
+DEV-0131,mobile,ios,2026/08/14 00:00:00
+DEV-0132,mobile,ios,2026-08-09T00:00:00Z
+DEV-0133,mobile,android,2026-08-10T00:00:00Z
+DEV-0134,mobile,ios,2026/04/23 00:00:00
+DEV-0135,mobile,ios,23/05/2026 00:00:00
+DEV-0136,mobile,android,2026/08/12 00:00:00
+DEV-0137,mobile,android,2026-07-05T00:00:00Z
+DEV-0138,mobile,ios,2026/07/10 00:00:00
+DEV-0139,mobile,ios,2026/06/28 00:00:00
+DEV-0140,mobile,ios,2026-07-30T00:00:00Z
+DEV-0141,mobile,ios,2026-05-10T00:00:00Z
+DEV-0142,mobile,android,2026-08-09T00:00:00Z
+DEV-0143,mobile,ios,2026/04/14 00:00:00
+DEV-0144,mobile,android,2026-07-02T00:00:00Z
+DEV-0145,mobile,ios,2026/03/29 00:00:00
+DEV-0146,mobile,android,2026-06-26T00:00:00Z
+DEV-0147,mobile,ios,2026/03/02 00:00:00
+DEV-0148,mobile,ios,12/03/2026 00:00:00
+DEV-0149,mobile,ios,04/06/2026 00:00:00
+DEV-0150,mobile,android,2026/05/03 00:00:00
+DEV-0151,mobile,ios,04/07/2026 00:00:00
+DEV-0152,mobile,ios,2026/07/02 00:00:00
+DEV-0153,mobile,android,25/03/2026 00:00:00
+DEV-0154,mobile,ios,2026/08/11 00:00:00
+DEV-0155,mobile,ios,2026/07/13 00:00:00
+DEV-0156,mobile,ios,2026/04/28 00:00:00
+DEV-0157,mobile,android,2026/05/06 00:00:00
+DEV-0158,mobile,android,21/07/2026 00:00:00
+DEV-0159,mobile,ios,15/04/2026 00:00:00
+DEV-0160,mobile,android,2026/03/13 00:00:00
+DEV-0161,mobile,ios,2026/05/16 00:00:00
+DEV-0162,mobile,android,18/07/2026 00:00:00
+DEV-0163,mobile,ios,05/06/2026 00:00:00
+DEV-0164,mobile,android,21/05/2026 00:00:00
+DEV-0165,mobile,ios,30/04/2026 00:00:00
+DEV-0166,mobile,ios,2026-03-15T00:00:00Z
+DEV-0167,mobile,android,2026/02/08 00:00:00
+DEV-0168,mobile,ios,09/07/2026 00:00:00
+DEV-0169,mobile,android,2026/08/20 00:00:00
+DEV-0170,mobile,android,11/05/2026 00:00:00
+DEV-0171,mobile,ios,01/08/2026 00:00:00
+DEV-0172,mobile,android,2026/06/22 00:00:00
+DEV-0173,mobile,android,05/04/2026 00:00:00
+DEV-0174,mobile,ios,2026-06-30T00:00:00Z
+DEV-0175,mobile,ios,2026/08/01 00:00:00
+DEV-0176,mobile,android,24/08/2026 00:00:00
+DEV-0177,mobile,android,2026-07-17T00:00:00Z
+DEV-0178,mobile,android,2026-03-06T00:00:00Z
+DEV-0179,mobile,android,03/06/2026 00:00:00
+DEV-0180,mobile,android,2026-05-21T00:00:00Z
+DEV-0181,mobile,android,09/05/2026 00:00:00
+DEV-0182,mobile,ios,26/05/2026 00:00:00
+DEV-0183,mobile,android,2026-02-22T00:00:00Z
+DEV-0184,mobile,ios,08/03/2026 00:00:00
+DEV-0185,mobile,android,28/03/2026 00:00:00
+DEV-0186,mobile,ios,05/06/2026 00:00:00
+DEV-0187,mobile,android,2026-11-14T23:30:00Z
+DEV-0188,mobile,ios,2026/07/03 00:00:00
+DEV-0189,mobile,android,14/11/2026 19:30:00
+DEV-0190,mobile,ios,2026-08-01T00:00:00Z
+DEV-0191,mobile,android,2026-11-14T22:30:00Z
+DEV-0192,mobile,ios,2026-07-08T00:00:00Z
+DEV-0193,mobile,android,14/11/2026 17:30:00
+DEV-0194,mobile,ios,2026-05-25T00:00:00Z
+DEV-0195,mobile,android,2026-11-14T21:30:00Z
+DEV-0196,mobile,ios,2026/05/18 00:00:00
+DEV-0197,mobile,android,2026/11/14 15:30:00
+DEV-0198,mobile,ios,07/07/2026 00:00:00
+DEV-0199,mobile,android,2026-11-14T16:30:00Z
+DEV-0200,mobile,ios,2026/04/23 00:00:00
+DEV-0201,mobile,android,14/11/2026 22:30:00
+DEV-0202,mobile,ios,2026-05-26T00:00:00Z
+DEV-0203,mobile,android,14/11/2026 16:30:00
+DEV-0204,mobile,ios,2026-05-27T00:00:00Z
+DEV-0205,mobile,android,2026/11/14 15:30:00
+DEV-0206,mobile,ios,08/05/2026 00:00:00
+DEV-0207,mobile,android,2026-11-14T21:30:00Z
+DEV-0208,mobile,ios,06/07/2026 00:00:00
+DEV-0209,mobile,android,2026-11-14T15:30:00Z
+DEV-0210,mobile,ios,10/04/2026 00:00:00
+DEV-0211,mobile,android,2026/11/14 17:30:00
+DEV-0212,mobile,ios,18/07/2026 00:00:00
+DEV-0213,mobile,android,2026-11-15T00:30:00Z
+DEV-0214,mobile,ios,26/07/2026 00:00:00
+DEV-0215,mobile,android,2026/11/14 22:30:00
+DEV-0216,mobile,ios,05/06/2026 00:00:00
+DEV-0217,mobile,android,2026/11/14 18:30:00
+DEV-0218,mobile,android,2026-11-17T08:00:00Z
+DEV-FAM-01,mobile,android,2026-06-17T00:00:00Z
+DEV-FAM-02,mobile,android,2026-06-17T00:00:00Z
+DEV-FAM-03,tablet,android,2026/06/17 00:00:00
+DEV-FAM-04,tablet,android,2026/06/17 00:00:00
+   ,mobile,android,2026-10-01T00:00:00Z

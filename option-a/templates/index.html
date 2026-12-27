@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Option A — Fraud &amp; Risk Investigation Queue</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 24px; color: #1f2937; background: #f8fafc; }
+    h1, h2 { margin-top: 0; }
+    .panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 18px; }
+    .banner { background: #fffbeb; border: 1px solid #fcd34d; color: #78350f; padding: 12px; border-radius: 8px; margin-bottom: 16px; font-size: 14px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; }
+    .card .num { font-size: 22px; font-weight: 700; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+    th { background: #f1f5f9; }
+    .code { display: inline-block; background: #fee2e2; color: #991b1b; padding: 2px 6px; border-radius: 4px; font-size: 11px; font-weight: 600; margin: 1px 2px 1px 0; }
+    .code-low { background: #dcfce7; color: #166534; }
+    .score-hi { color: #b91c1c; font-weight: 700; }
+    .score-mid { color: #b45309; font-weight: 700; }
+    input, select, button { padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 14px; }
+    button { background: #0f172a; color: #fff; cursor: pointer; border: none; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 950px) { .grid2 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <h1>Option A — Fraud &amp; Risk Investigation Queue</h1>
+  <div class="banner">
+    <strong>Honest Claim &amp; Label Awareness:</strong> {{ queue_data.honest_claim_statement }}
+  </div>
+
+  <div class="panel">
+    <form method="get" action="/" style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+      <label><strong>As-Of (UTC):</strong></label>
+      <input name="as_of" value="{{ queue_data.as_of }}" style="min-width:210px;" />
+      <label><strong>Ranking Method:</strong></label>
+      <select name="method">
+        <option value="rule" {% if queue_data.method == "rule" %}selected{% endif %}>Rule Baseline (rule-v1.0)</option>
+        <option value="anomaly" {% if queue_data.method == "anomaly" %}selected{% endif %}>Isolation Forest (iforest-v1.0)</option>
+      </select>
+      <label><strong>Queue Limit:</strong></label>
+      <input type="number" name="limit" value="{{ queue_data.limit }}" min="5" max="100" style="width:70px;" />
+      <button type="submit">Refresh Point-in-Time Queue</button>
+      <small style="margin-left:auto;"><a href="/api/evaluation?as_of={{ queue_data.as_of }}">/api/evaluation</a> | <a href="/api/quarantine">/api/quarantine</a></small>
+    </form>
+  </div>
+
+  <div class="cards">
+    <div class="card"><div>Customers Scored (&le; as_of)</div><div class="num">{{ queue_data.total_scored }}</div></div>
+    <div class="card"><div>Top-20 Rule vs IForest Overlap</div><div class="num">{{ queue_data.comparison.top_k_overlap_count }}/{{ queue_data.comparison.top_k }} ({{ queue_data.comparison.top_k_overlap_pct }}%)</div></div>
+    <div class="card"><div>Spearman Rank Corr</div><div class="num">{{ queue_data.comparison.spearman_rank_correlation }}</div></div>
+    <div class="card"><div>Quarantined Invalid Rows</div><div class="num">{{ quarantine.total_quarantined }}</div></div>
+    <div class="card"><div>Post-Dated Reviews (Excluded)</div><div class="num">{{ eval_report.label_diagnostics.reviewed_outcomes_post_dated_after_as_of }}/{{ eval_report.label_diagnostics.reviewed_outcomes_total }}</div></div>
+  </div>
+
+  <div class="panel">
+    <h2>Prioritized Review Queue (Top {{ queue_data.queue | length }} — {{ queue_data.method_version }})</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Rank</th>
+          <th>Customer</th>
+          <th>Rule Score (Rank)</th>
+          <th>IForest Score (Rank)</th>
+          <th>Reason Codes</th>
+          <th>Key Point-in-Time Signals</th>
+          <th>Retrospective Context (Not Used)</th>
+          <th>Inspect</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in queue_data.queue %}
+        <tr>
+          <td><strong>#{{ item.primary_rank }}</strong></td>
+          <td><code>{{ item.customer_id }}</code><br/><small>{{ item.full_name }}</small></td>
+          <td><span class="{% if item.rule_score >= 50 %}score-hi{% elif item.rule_score >= 25 %}score-mid{% endif %}">{{ item.rule_score }}</span> <small>(#{{ item.rule_rank }})</small></td>
+          <td><span class="{% if item.anomaly_score >= 70 %}score-hi{% elif item.anomaly_score >= 45 %}score-mid{% endif %}">{{ item.anomaly_score }}</span> <small>(#{{ item.anomaly_rank }})</small></td>
+          <td>
+            {% for rc in item.reason_codes %}
+              <span class="code {% if rc == 'NO_HIGH_RISK_SIGNALS' %}code-low{% endif %}">{{ rc }}</span>
+            {% endfor %}
+          </td>
+          <td>
+            <small>
+              age: {{ item.features.account_age_days }}d |
+              shared_dev: {{ item.features.max_accounts_on_shared_device }} |
+              fail24h: {{ item.features.failed_logins_24h }} |
+              topup24h: {{ item.features.rapid_small_topups_24h }} |
+              vel: {{ item.features.tx_velocity_7d_ratio }}x
+            </small>
+          </td>
+          <td>
+            <small>
+              legacy_blocked: <code>{{ item.legacy_blocked_context }}</code><br/>
+              review: <code>{{ item.reviewed_outcome_context or "unreviewed" }}</code>
+            </small>
+          </td>
+          <td><a href="/customers/{{ item.customer_id }}?as_of={{ queue_data.as_of }}">Investigate</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid2">
+    <div class="panel">
+      <h2>Method Comparison (Rule vs. Isolation Forest)</h2>
+      <p><strong>Rule-only Top-20:</strong> <code>{{ ", ".join(queue_data.comparison.rule_only_top_k) or "None" }}</code></p>
+      <p><strong>Isolation-Forest-only Top-20:</strong> <code>{{ ", ".join(queue_data.comparison.anomaly_only_top_k) or "None" }}</code></p>
+      <p><small>Both methods consume the exact same 7 point-in-time features (&le; as_of) with zero label inputs.</small></p>
+    </div>
+
+    <div class="panel">
+      <h2>Quarantined Ingestion Records ({{ quarantine.total_quarantined }})</h2>
+      <table>
+        <thead><tr><th>Reason</th><th>Count</th></tr></thead>
+        <tbody>
+          {% for reason, cnt in quarantine.by_reason.items() %}
+          <tr><td><code>{{ reason }}</code></td><td>{{ cnt }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</body>
+</html>

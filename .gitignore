@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+*.db
+*.db-journal
+.tmp_pdf_test/
+# Confidential assessment references — never publish in the public repository
+/V-TEKI_AI_Solution_Engineer_Assessment_2027_Candidate_v2.0.pdf
+/Prompt Assessment V-TEKI.pdf

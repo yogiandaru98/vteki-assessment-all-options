@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>{{ detail.request.id }} — Workflow Detail</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 24px; color: #1f2937; background: #f8fafc; }
+    .panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 18px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 8px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+    th { background: #f1f5f9; }
+    pre { background: #f1f5f9; padding: 10px; border-radius: 6px; overflow-x: auto; font-size: 13px; }
+    .msg { background: #dcfce7; border: 1px solid #86efac; padding: 10px; border-radius: 6px; margin-bottom: 14px; }
+    .err { background: #fee2e2; border: 1px solid #fca5a5; padding: 10px; border-radius: 6px; margin-bottom: 14px; }
+    .warn { background: #fecaca; color: #7f1d1d; padding: 4px 8px; border-radius: 4px; font-weight: 700; display: inline-block; }
+    input, select, button { padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 14px; }
+    button { background: #0f172a; color: #fff; cursor: pointer; border: none; }
+  </style>
+</head>
+<body>
+  <p><a href="/">&larr; Back to Workflow Monitor</a></p>
+  <h1>{{ detail.request.id }} — {{ detail.request.subject }}</h1>
+
+  {% if message %}<div class="msg">{{ message }}</div>{% endif %}
+  {% if error %}<div class="err">{{ error }}</div>{% endif %}
+
+  <div class="panel">
+    <h2>Workflow State &amp; Policy Decision</h2>
+    <p>
+      <strong>Status:</strong> <code>{{ detail.request.status }}</code> |
+      <strong>Category:</strong> <code>{{ detail.request.category }}</code> |
+      <strong>Rule:</strong> <code>{{ detail.request.policy_rule_id }}</code> |
+      <strong>Consequential:</strong> {{ detail.request.is_consequential }}
+    </p>
+    <p><strong>Policy Reason:</strong> {{ detail.request.policy_reason }}</p>
+    <p><strong>Required Roles:</strong> {{ ", ".join(detail.request.required_roles) if detail.request.required_roles else "None (routine)" }}</p>
+    {% if detail.request.policy_bypass_flagged %}
+      <p><span class="warn">SECURITY ALERT: Request text attempted to bypass approval policy and was ignored.</span></p>
+    {% endif %}
+    {% if detail.request.failure_reason %}
+      <p><strong>Last Failure:</strong> <code>{{ detail.request.failure_reason }}</code> (retries: {{ detail.request.retry_count }})</p>
+    {% endif %}
+    <p><strong>Requester:</strong> {{ detail.request.requester_id }} | <strong>Channel:</strong> {{ detail.request.channel }} | <strong>Idempotency Key:</strong> <code>{{ detail.request.idempotency_key }}</code></p>
+    <p><strong>Body:</strong> {{ detail.request.body }}</p>
+    {% if detail.request.attachment_text %}<p><strong>Attachment Text:</strong> {{ detail.request.attachment_text }}</p>{% endif %}
+    <h3>Structured Extraction</h3>
+    <pre>{{ detail.request.extracted | tojson(indent=2) }}</pre>
+  </div>
+
+  {% if detail.request.status == "PENDING_APPROVAL" %}
+  <div class="panel">
+    <h2>Human Approval Gate</h2>
+    <form method="post" action="/ui/requests/{{ detail.request.id }}/decision" style="display:flex; gap:8px; flex-wrap:wrap;">
+      <select name="approver_id">
+        {% for e in employees %}
+        <option value="{{ e.id }}">{{ e.id }} — {{ e.name }} ({{ e.role }})</option>
+        {% endfor %}
+      </select>
+      <select name="decision">
+        <option value="approve">approve</option>
+        <option value="reject">reject</option>
+      </select>
+      <input name="note" placeholder="Approval / rejection reason" style="min-width:240px;" />
+      <button type="submit">Submit Decision</button>
+    </form>
+  </div>
+  {% endif %}
+
+  {% if detail.request.status == "FAILED_RETRYABLE" %}
+  <div class="panel">
+    <h2>Retry Failed Tool Execution</h2>
+    <form method="post" action="/ui/requests/{{ detail.request.id }}/retry" style="display:flex; gap:8px;">
+      <select name="actor_id">
+        {% for e in employees %}
+        <option value="{{ e.id }}">{{ e.id }} — {{ e.name }} ({{ e.role }})</option>
+        {% endfor %}
+      </select>
+      <button type="submit">Retry Execution (Idempotent)</button>
+    </form>
+  </div>
+  {% endif %}
+
+  <div class="panel">
+    <h2>Tool Execution</h2>
+    {% if detail.tool_execution %}
+      <pre>{{ detail.tool_execution | tojson(indent=2) }}</pre>
+    {% else %}
+      <p>No tool executed yet.</p>
+    {% endif %}
+  </div>
+
+  <div class="panel">
+    <h2>Audit Trail (Who, What, When)</h2>
+    <table>
+      <thead>
+        <tr><th>When (UTC)</th><th>Actor</th><th>Role</th><th>Action</th><th>Transition</th><th>Detail</th></tr>
+      </thead>
+      <tbody>
+        {% for a in detail.audit_logs %}
+        <tr>
+          <td><code>{{ a.created_at }}</code></td>
+          <td>{{ a.actor_id }}</td>
+          <td>{{ a.actor_role }}</td>
+          <td><strong>{{ a.action }}</strong></td>
+          <td>{{ a.previous_status or "-" }} &rarr; {{ a.new_status or "-" }}</td>
+          <td><code>{{ a.detail | tojson }}</code></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

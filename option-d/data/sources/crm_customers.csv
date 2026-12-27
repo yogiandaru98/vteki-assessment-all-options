@@ -1,0 +1,51 @@
+customer_id,full_name,email,phone_number,date_of_birth,postal_code,attr_7,support_notes
+CUST-0001,Dewi Hartono,dewi.hartono.1@synth-mail.test,081213356886,1998-05-08,24738,3204112402936913,Verified account onboarding completed.
+CUST-0002,Gita Pratama,gita.pratama.2@synth-mail.test,081222575562,1981-04-17,49563,1818042309883612,Requested loyalty tier information.
+CUST-0003,Joko Hartono,joko.hartono.3@synth-mail.test,+6281247338124,2000-01-25,20573,5111054506781520,Requested loyalty tier information.
+CUST-0004,Adi Pratama,adi.pratama.4@synth-mail.test,081258181396,1986-10-09,12957,7318025305955926,Customer asked to resend receipt to backup contact adi.alt4@synth-mail.test ASAP.
+CUST-0005,Dewi Hartono,dewi.hartono.5@synth-mail.test,+6281235808537,1997-02-02,53446,3310026802874555,Requested loyalty tier information.
+CUST-0006,Gita Pratama,gita.pratama.6@synth-mail.test,085731831063,1986-06-07,54030,3503106112822678,Requested loyalty tier information.
+CUST-0007,Joko Hartono,joko.hartono.7@synth-mail.test,082146231783,1995-12-18,24502,3602046706874387,Verified account onboarding completed.
+CUST-0008,Adi Pratama,adi.pratama.8@synth-mail.test,081386125617,1997-06-07,53064,7313156105794041,Customer asked to resend receipt to backup contact adi.alt8@synth-mail.test ASAP.
+CUST-0009,Dewi Hartono,dewi.hartono.9@synth-mail.test,+6281282340307,1983-12-19,38187,5112040502990772,Verified account onboarding completed.
+CUST-0010,Gita Pratama,gita.pratama.10@synth-mail.test,081394214382,1980-11-14,49196,3113072009839065,Verified account onboarding completed.
+CUST-0011,Joko Hartono,joko.hartono.11@synth-mail.test,081282070937,1999-05-25,52116,3604055401984316,Standard inquiry resolved via chat.
+CUST-0012,Adi Pratama,adi.pratama.12@synth-mail.test,081378139880,1978-11-10,51984,3305066509759814,Customer asked to resend receipt to backup contact adi.alt12@synth-mail.test ASAP.
+CUST-0013,Dewi Hartono,dewi.hartono.13@synth-mail.test,085775579548,1975-02-12,30263,3302041902987963,Verified account onboarding completed.
+CUST-0014,Gita Pratama,gita.pratama.14@synth-mail.test,+6281226879290,1979-11-16,46141,3209092804923296,Standard inquiry resolved via chat.
+CUST-0015,Joko Hartono,joko.hartono.15@synth-mail.test,085763551839,1996-11-12,38821,7304044801939076,Verified account onboarding completed.
+CUST-0016,Adi Pratama,adi.pratama.16@synth-mail.test,+6281239557077,1975-02-23,51469,1808020202913900,Customer asked to resend receipt to backup contact adi.alt16@synth-mail.test ASAP.
+CUST-0017,Dewi Hartono,dewi.hartono.17@synth-mail.test,085799788677,1990-04-18,18781,7308131604781589,Standard inquiry resolved via chat.
+CUST-0018,Gita Pratama,gita.pratama.18@synth-mail.test,082157553014,1988-07-15,57890,1804011302823140,Verified account onboarding completed.
+CUST-0019,Joko Hartono,joko.hartono.19@synth-mail.test,+6281270211891,1979-07-06,28364,7308144309780829,Standard inquiry resolved via chat.
+CUST-0020,Adi Pratama,adi.pratama.20@synth-mail.test,+6281211980765,1977-04-06,36744,7316046801806210,Customer asked to resend receipt to backup contact adi.alt20@synth-mail.test ASAP.
+CUST-0021,Dewi Hartono,dewi.hartono.21@synth-mail.test,081262401521,1983-08-10,37832,7305045001938884,Verified account onboarding completed.
+CUST-0022,Gita Pratama,gita.pratama.22@synth-mail.test,085717672593,1976-10-16,43064,3202090302941114,Standard inquiry resolved via chat.
+CUST-0023,Joko Hartono,joko.hartono.23@synth-mail.test,081364193837,1978-10-08,48050,1820021410915184,Requested loyalty tier information.
+CUST-0024,Adi Pratama,adi.pratama.24@synth-mail.test,081399889098,1997-06-08,27517,5105116106991189,Customer asked to resend receipt to backup contact adi.alt24@synth-mail.test ASAP.
+CUST-0025,Dewi Hartono,dewi.hartono.25@synth-mail.test,081271510041,1994-10-04,14911,3317050502826055,Requested loyalty tier information.
+CUST-0026,Gita Pratama,gita.pratama.26@synth-mail.test,081368812137,2001-09-23,29935,1818056203831892,Verified account onboarding completed.
+CUST-0027,Joko Hartono,joko.hartono.27@synth-mail.test,+6281230863865,1983-05-20,23913,3607112109904115,Verified account onboarding completed.
+CUST-0028,Adi Pratama,adi.pratama.28@synth-mail.test,081295132217,1988-05-02,10342,3605114908927008,Customer asked to resend receipt to backup contact adi.alt28@synth-mail.test ASAP.
+CUST-0029,Dewi Hartono,dewi.hartono.29@synth-mail.test,+6281211297845,1978-02-23,19878,1812105803765051,Requested loyalty tier information.
+CUST-0030,Gita Pratama,gita.pratama.30@synth-mail.test,081258024342,1981-11-08,53818,3112131807942533,Verified account onboarding completed.
+CUST-0031,Joko Hartono,joko.hartono.31@synth-mail.test,081333763566,1988-01-06,58381,3614132204832609,Standard inquiry resolved via chat.
+CUST-0032,Adi Pratama,adi.pratama.32@synth-mail.test,081261343880,1976-08-08,23189,7312052704820388,Customer asked to resend receipt to backup contact adi.alt32@synth-mail.test ASAP.
+CUST-0033,Dewi Hartono,dewi.hartono.33@synth-mail.test,081363481198,1985-05-28,14659,3512115709850453,Verified account onboarding completed.
+CUST-0034,Gita Pratama,gita.pratama.34@synth-mail.test,085733966966,1993-05-02,17214,5112126610911895,Requested loyalty tier information.
+CUST-0035,Joko Hartono,joko.hartono.35@synth-mail.test,+6281235511941,1983-01-23,38687,1817152612983229,Requested loyalty tier information.
+CUST-0036,Adi Pratama,adi.pratama.36@synth-mail.test,082119391725,1996-06-20,30682,3110091006874845,Customer asked to resend receipt to backup contact adi.alt36@synth-mail.test ASAP.
+CUST-0037,Dewi Hartono,dewi.hartono.37@synth-mail.test,+6281227084279,1981-07-22,34957,3220105001844701,Verified account onboarding completed.
+CUST-0038,Gita Pratama,gita.pratama.38@synth-mail.test,082187844239,1994-11-11,40583,7315110712801390,Requested loyalty tier information.
+CUST-0039,Joko Hartono,joko.hartono.39@synth-mail.test,+6281299100953,1995-10-11,16230,3310046601764012,Requested loyalty tier information.
+CUST-0040,Adi Pratama,adi.pratama.40@synth-mail.test,+6281219774839,1989-07-21,47837,3313085311970091,Customer asked to resend receipt to backup contact adi.alt40@synth-mail.test ASAP.
+CUST-0041,Dewi Hartono,dewi.hartono.41@synth-mail.test,081267062156,1982-03-26,55717,7302090802892185,Requested loyalty tier information.
+CUST-0042,Gita Pratama,gita.pratama.42@synth-mail.test,+6281285017682,1994-06-25,39114,5118080608894247,Verified account onboarding completed.
+CUST-0043,Joko Hartono,joko.hartono.43@synth-mail.test,085779967676,1990-11-08,28106,7303125006858850,Verified account onboarding completed.
+CUST-0044,Adi Pratama,adi.pratama.44@synth-mail.test,081330244148,1982-07-23,20124,3303075408881021,Customer asked to resend receipt to backup contact adi.alt44@synth-mail.test ASAP.
+CUST-0045,Dewi Hartono,dewi.hartono.45@synth-mail.test,081366390708,1987-10-23,11390,5116015207888819,Standard inquiry resolved via chat.
+CUST-0046,Gita Pratama,gita.pratama.46@synth-mail.test,+6281290967191,1982-08-08,27997,5116015311872705,Requested loyalty tier information.
+CUST-0047,Joko Hartono,joko.hartono.47@synth-mail.test,081393517915,1992-01-13,48900,1803115408800824,Requested loyalty tier information.
+CUST-0048,Adi Pratama,adi.pratama.48@synth-mail.test,082153936531,1981-08-11,32228,5109136702900318,Customer asked to resend receipt to backup contact adi.alt48@synth-mail.test ASAP.
+CUST-0049,Dewi Hartono,dewi.hartono.49@synth-mail.test,+6281216990811,1986-04-21,14606,1801040710793909,Verified account onboarding completed.
+CUST-0050,Gita Pratama,gita.pratama.50@synth-mail.test,082199853245,1978-10-07,40586,3512032012971877,Verified account onboarding completed.

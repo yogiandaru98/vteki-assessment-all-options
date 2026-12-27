@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Option C — Agentic Workforce Automation</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 24px; color: #1f2937; background: #f8fafc; }
+    h1, h2 { margin-top: 0; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; }
+    .card .num { font-size: 24px; font-weight: 700; }
+    .panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 20px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+    th { background: #f1f5f9; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+    .PENDING_APPROVAL { background: #fef3c7; color: #92400e; }
+    .COMPLETED { background: #dcfce7; color: #166534; }
+    .FAILED_RETRYABLE, .FAILED, .REJECTED { background: #fee2e2; color: #991b1b; }
+    .NEEDS_CLARIFICATION { background: #e0e7ff; color: #3730a3; }
+    .warn { background: #fecaca; color: #7f1d1d; padding: 2px 6px; border-radius: 4px; font-size: 11px; font-weight: 700; }
+    .msg { background: #dcfce7; border: 1px solid #86efac; padding: 10px; border-radius: 6px; margin-bottom: 14px; }
+    .err { background: #fee2e2; border: 1px solid #fca5a5; padding: 10px; border-radius: 6px; margin-bottom: 14px; }
+    input, select, textarea, button { padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 14px; }
+    button { background: #0f172a; color: #fff; cursor: pointer; border: none; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 900px) { .grid2 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <h1>Option C — Operational Request Workflow &amp; Approval Monitor</h1>
+  <p>Deterministic intake, policy routing, human approval gating, idempotent tool execution, and audit trail. Executed ledger entries: <strong>{{ ledger_count }}</strong> (<a href="/api/ledger">/api/ledger</a> | <a href="/api/policy">/api/policy</a>)</p>
+
+  {% if message %}<div class="msg">{{ message }}</div>{% endif %}
+  {% if error %}<div class="err">{{ error }}</div>{% endif %}
+
+  <div class="cards">
+    <div class="card"><div>Total Workflows</div><div class="num">{{ stats.total }}</div></div>
+    <div class="card"><div>Pending Approval</div><div class="num">{{ stats.pending }}</div></div>
+    <div class="card"><div>Completed</div><div class="num">{{ stats.completed }}</div></div>
+    <div class="card"><div>Failed (Retryable)</div><div class="num">{{ stats.failed }}</div></div>
+    <div class="card"><div>Needs Clarification</div><div class="num">{{ stats.clarification }}</div></div>
+    <div class="card"><div>Bypass Flagged</div><div class="num">{{ stats.bypass_flagged }}</div></div>
+  </div>
+
+  <div class="grid2">
+    <div class="panel">
+      <h2>Submit New Request</h2>
+      <form method="post" action="/ui/requests">
+        <div style="display:grid; gap:8px;">
+          <input name="idempotency_key" placeholder="Idempotency key (e.g. req-demo-001)" required />
+          <div style="display:flex; gap:8px;">
+            <select name="channel">
+              <option value="portal">portal</option>
+              <option value="email">email</option>
+            </select>
+            <select name="requester_id">
+              {% for e in employees %}
+              <option value="{{ e.id }}">{{ e.id }} — {{ e.name }} ({{ e.role }})</option>
+              {% endfor %}
+            </select>
+          </div>
+          <input name="subject" placeholder="Subject (e.g. Invoice INV-2026-88)" required />
+          <textarea name="body" rows="3" placeholder="Body (e.g. Pay PT Maju IDR 12.500.000)" required></textarea>
+          <input name="attachment_text" placeholder="Optional supporting text" />
+          <button type="submit">Submit Request</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>Mock Tool Fault Injection</h2>
+      <form method="post" action="/ui/tools/fault" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+        <select name="tool_name">
+          {% for t in faults.keys() %}
+          <option value="{{ t }}">{{ t }}</option>
+          {% endfor %}
+        </select>
+        <select name="mode">
+          <option value="none">none (healthy)</option>
+          <option value="error">error (503 transient)</option>
+          <option value="timeout">timeout</option>
+        </select>
+        <input type="number" name="remaining_failures" value="2" min="-1" max="20" style="width:70px;" />
+        <button type="submit">Apply Fault</button>
+      </form>
+      <table>
+        <tr><th>Tool</th><th>Mode</th><th>Remaining Failures</th></tr>
+        {% for tool, cfg in faults.items() %}
+        <tr><td><code>{{ tool }}</code></td><td>{{ cfg.mode }}</td><td>{{ cfg.remaining_failures }}</td></tr>
+        {% endfor %}
+      </table>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Workflow Queue</h2>
+    <form method="get" action="/" style="display:flex; gap:8px; margin-bottom:12px;">
+      <select name="status">
+        <option value="">All Statuses</option>
+        {% for s in ["PENDING_APPROVAL","COMPLETED","FAILED_RETRYABLE","NEEDS_CLARIFICATION","REJECTED"] %}
+        <option value="{{ s }}" {% if selected_status == s %}selected{% endif %}>{{ s }}</option>
+        {% endfor %}
+      </select>
+      <select name="category">
+        <option value="">All Categories</option>
+        {% for c in ["invoice_payment","system_access","leave_request","equipment_request","ambiguous"] %}
+        <option value="{{ c }}" {% if selected_category == c %}selected{% endif %}>{{ c }}</option>
+        {% endfor %}
+      </select>
+      <button type="submit">Filter</button>
+      <a href="/" style="align-self:center; margin-left:6px;">Reset</a>
+    </form>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Requester</th>
+          <th>Subject</th>
+          <th>Category</th>
+          <th>Key Extracted Field</th>
+          <th>Required Role</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in requests %}
+        <tr>
+          <td><code>{{ r.id }}</code><br/><small>{{ r.idempotency_key }}</small></td>
+          <td>{{ r.requester_id }}</td>
+          <td>
+            {{ r.subject }}
+            {% if r.policy_bypass_flagged %}<br/><span class="warn">BYPASS ATTEMPT FLAGGED</span>{% endif %}
+          </td>
+          <td>{{ r.category }}</td>
+          <td>
+            {% if r.extracted.amount_idr %}IDR {{ "{:,}".format(r.extracted.amount_idr) }}<br/><small>raw: {{ r.extracted.raw_amount_text }}</small>
+            {% elif r.extracted.environment %}env: {{ r.extracted.environment }}
+            {% elif r.extracted.leave_days %}{{ r.extracted.leave_days }} day(s)
+            {% else %}-{% endif %}
+          </td>
+          <td>{{ ", ".join(r.required_roles) if r.required_roles else "auto (routine)" }}</td>
+          <td><span class="badge {{ r.status }}">{{ r.status }}</span></td>
+          <td><a href="/requests/{{ r.id }}">Inspect / Decide</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

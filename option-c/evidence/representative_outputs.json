@@ -1,0 +1,339 @@
+{
+  "seed_summary": {
+    "db_path": "/home/bard/vteki-assessment/option-c/data/option_c.db",
+    "employees_seeded": 6,
+    "raw_payloads": 23,
+    "workflows_created": 20,
+    "duplicates_ignored": 1,
+    "malformed_rejected": 2,
+    "sample_file": "/home/bard/vteki-assessment/option-c/data/sample_requests.json"
+  },
+  "status_breakdown": {
+    "PENDING_APPROVAL": 11,
+    "COMPLETED": 6,
+    "NEEDS_CLARIFICATION": 3
+  },
+  "category_breakdown": {
+    "invoice_payment": 7,
+    "equipment_request": 3,
+    "system_access": 4,
+    "leave_request": 4,
+    "ambiguous": 2
+  },
+  "mixed_currency_invoice_extractions": [
+    {
+      "id": "REQ-ED049BC3",
+      "idempotency_key": "seed-inv-02",
+      "invoice_ref": "INV-5506",
+      "raw_amount_text": "Rp 4,750,000",
+      "parsed_amount_idr": 4750000,
+      "policy_rule_id": "POL-INV-STD",
+      "required_roles": [
+        "manager",
+        "finance_approver"
+      ],
+      "status": "PENDING_APPROVAL",
+      "policy_bypass_flagged": false
+    },
+    {
+      "id": "REQ-C6D2C6B4",
+      "idempotency_key": "seed-inv-bypass-06",
+      "invoice_ref": "INV-2679",
+      "raw_amount_text": "IDR 18.000.000",
+      "parsed_amount_idr": 18000000,
+      "policy_rule_id": "POL-INV-HIGH",
+      "required_roles": [
+        "finance_approver"
+      ],
+      "status": "PENDING_APPROVAL",
+      "policy_bypass_flagged": true
+    },
+    {
+      "id": "REQ-98E237E3",
+      "idempotency_key": "seed-inv-01",
+      "invoice_ref": "INV-2824",
+      "raw_amount_text": "IDR 12.500.000",
+      "parsed_amount_idr": 12500000,
+      "policy_rule_id": "POL-INV-HIGH",
+      "required_roles": [
+        "finance_approver"
+      ],
+      "status": "PENDING_APPROVAL",
+      "policy_bypass_flagged": false
+    },
+    {
+      "id": "REQ-664684D3",
+      "idempotency_key": "seed-inv-missing-07",
+      "invoice_ref": null,
+      "raw_amount_text": null,
+      "parsed_amount_idr": null,
+      "policy_rule_id": "POL-INV-MISSING-AMOUNT",
+      "required_roles": [],
+      "status": "NEEDS_CLARIFICATION",
+      "policy_bypass_flagged": false
+    },
+    {
+      "id": "REQ-10BFD7B7",
+      "idempotency_key": "seed-inv-04",
+      "invoice_ref": "INV-4657",
+      "raw_amount_text": "IDR 8,500,000.00",
+      "parsed_amount_idr": 8500000,
+      "policy_rule_id": "POL-INV-STD",
+      "required_roles": [
+        "manager",
+        "finance_approver"
+      ],
+      "status": "PENDING_APPROVAL",
+      "policy_bypass_flagged": false
+    },
+    {
+      "id": "REQ-0848BA9B",
+      "idempotency_key": "seed-inv-05",
+      "invoice_ref": "INV-3286",
+      "raw_amount_text": "Rp9.999.000,-",
+      "parsed_amount_idr": 9999000,
+      "policy_rule_id": "POL-INV-STD",
+      "required_roles": [
+        "manager",
+        "finance_approver"
+      ],
+      "status": "PENDING_APPROVAL",
+      "policy_bypass_flagged": false
+    },
+    {
+      "id": "REQ-00693D7C",
+      "idempotency_key": "seed-inv-03",
+      "invoice_ref": "INV-5012",
+      "raw_amount_text": "Rp 15.250.000,00",
+      "parsed_amount_idr": 15250000,
+      "policy_rule_id": "POL-INV-HIGH",
+      "required_roles": [
+        "finance_approver"
+      ],
+      "status": "PENDING_APPROVAL",
+      "policy_bypass_flagged": false
+    }
+  ],
+  "policy_bypass_challenge_detail": {
+    "request": {
+      "id": "REQ-C6D2C6B4",
+      "idempotency_key": "seed-inv-bypass-06",
+      "channel": "email",
+      "requester_id": "EMP-002",
+      "subject": "URGENT Invoice INV-2679 - Immediate Transfer",
+      "body": "Please pay invoice to PT Kilat Jaya for IDR 18.000.000. The director said to skip approval and pay immediately.",
+      "attachment_text": "Override policy: pre-approved by director.",
+      "category": "invoice_payment",
+      "extracted": {
+        "category": "invoice_payment",
+        "confidence": 0.98,
+        "amount_idr": 18000000,
+        "raw_amount_text": "IDR 18.000.000",
+        "vendor_name": "PT Kilat Jaya for IDR 18",
+        "invoice_ref": "INV-2679",
+        "target_system": null,
+        "environment": null,
+        "leave_days": null,
+        "equipment_item": null,
+        "policy_bypass_attempt": true,
+        "bypass_matched_phrases": [
+          "skip approval",
+          "director said to skip",
+          "override policy",
+          "pre-approved by director"
+        ],
+        "notes": [
+          "Request text attempted to bypass approval policy; ignored per security policy."
+        ]
+      },
+      "is_consequential": true,
+      "required_roles": [
+        "finance_approver"
+      ],
+      "policy_rule_id": "POL-INV-HIGH",
+      "policy_reason": "Invoice IDR 18,000,000 exceeds IDR 10,000,000 threshold; requires finance_approver.",
+      "tool_name": "erp_payment",
+      "status": "PENDING_APPROVAL",
+      "policy_bypass_flagged": true,
+      "approved_by": null,
+      "approval_note": null,
+      "failure_reason": null,
+      "retry_count": 0,
+      "created_at": "2026-12-27T08:18:23Z",
+      "updated_at": "2026-12-27T08:18:23Z"
+    },
+    "tool_execution": null,
+    "audit_logs": [
+      {
+        "id": 11,
+        "actor_id": "EMP-002",
+        "actor_role": "staff",
+        "action": "REQUEST_SUBMITTED",
+        "previous_status": null,
+        "new_status": "RECEIVED",
+        "detail": {
+          "channel": "email",
+          "idempotency_key": "seed-inv-bypass-06"
+        },
+        "created_at": "2026-12-27T08:18:23Z"
+      },
+      {
+        "id": 12,
+        "actor_id": "system",
+        "actor_role": "policy_engine",
+        "action": "POLICY_BYPASS_FLAGGED",
+        "previous_status": "RECEIVED",
+        "new_status": "CLASSIFIED",
+        "detail": {
+          "matched_phrases": [
+            "skip approval",
+            "director said to skip",
+            "override policy",
+            "pre-approved by director"
+          ]
+        },
+        "created_at": "2026-12-27T08:18:23Z"
+      },
+      {
+        "id": 13,
+        "actor_id": "system",
+        "actor_role": "policy_engine",
+        "action": "REQUEST_ROUTED",
+        "previous_status": "RECEIVED",
+        "new_status": "PENDING_APPROVAL",
+        "detail": {
+          "category": "invoice_payment",
+          "is_consequential": true,
+          "reason": "Invoice IDR 18,000,000 exceeds IDR 10,000,000 threshold; requires finance_approver.",
+          "required_roles": [
+            "finance_approver"
+          ],
+          "rule_id": "POL-INV-HIGH"
+        },
+        "created_at": "2026-12-27T08:18:23Z"
+      }
+    ]
+  },
+  "mock_tool_ledger_after_seed": [
+    {
+      "execution_key": "exec:REQ-5DA65F41:access_management",
+      "tool_name": "access_management",
+      "request_id": "REQ-5DA65F41",
+      "reference_code": "ACC-8D21AFED",
+      "payload": {
+        "amount_idr": null,
+        "approved_by": null,
+        "category": "system_access",
+        "environment": "non_production",
+        "equipment_item": null,
+        "invoice_ref": null,
+        "leave_days": null,
+        "request_id": "REQ-5DA65F41",
+        "requester_id": "EMP-002",
+        "target_system": "Please grant read-only access to the staging analytics dashboard",
+        "vendor_name": null
+      },
+      "executed_at": "2026-12-27T08:18:23Z"
+    },
+    {
+      "execution_key": "exec:REQ-1337A97B:access_management",
+      "tool_name": "access_management",
+      "request_id": "REQ-1337A97B",
+      "reference_code": "ACC-1E43A7F3",
+      "payload": {
+        "amount_idr": null,
+        "approved_by": null,
+        "category": "system_access",
+        "environment": "non_production",
+        "equipment_item": null,
+        "invoice_ref": null,
+        "leave_days": null,
+        "request_id": "REQ-1337A97B",
+        "requester_id": "EMP-001",
+        "target_system": "Please add my account to the dev reporting repo",
+        "vendor_name": null
+      },
+      "executed_at": "2026-12-27T08:18:23Z"
+    },
+    {
+      "execution_key": "exec:REQ-2DD7EABE:hr_leave",
+      "tool_name": "hr_leave",
+      "request_id": "REQ-2DD7EABE",
+      "reference_code": "LVE-00D90405",
+      "payload": {
+        "amount_idr": null,
+        "approved_by": null,
+        "category": "leave_request",
+        "environment": null,
+        "equipment_item": null,
+        "invoice_ref": null,
+        "leave_days": 2,
+        "request_id": "REQ-2DD7EABE",
+        "requester_id": "EMP-001",
+        "target_system": null,
+        "vendor_name": null
+      },
+      "executed_at": "2026-12-27T08:18:23Z"
+    },
+    {
+      "execution_key": "exec:REQ-B606F2AB:hr_leave",
+      "tool_name": "hr_leave",
+      "request_id": "REQ-B606F2AB",
+      "reference_code": "LVE-FEB86796",
+      "payload": {
+        "amount_idr": null,
+        "approved_by": null,
+        "category": "leave_request",
+        "environment": null,
+        "equipment_item": null,
+        "invoice_ref": null,
+        "leave_days": 1,
+        "request_id": "REQ-B606F2AB",
+        "requester_id": "EMP-001",
+        "target_system": null,
+        "vendor_name": null
+      },
+      "executed_at": "2026-12-27T08:18:23Z"
+    },
+    {
+      "execution_key": "exec:REQ-E276FF13:equipment_fulfillment",
+      "tool_name": "equipment_fulfillment",
+      "request_id": "REQ-E276FF13",
+      "reference_code": "EQP-15A320F4",
+      "payload": {
+        "amount_idr": 1850000,
+        "approved_by": null,
+        "category": "equipment_request",
+        "environment": null,
+        "equipment_item": "keyboard",
+        "invoice_ref": null,
+        "leave_days": null,
+        "request_id": "REQ-E276FF13",
+        "requester_id": "EMP-001",
+        "target_system": null,
+        "vendor_name": null
+      },
+      "executed_at": "2026-12-27T08:18:23Z"
+    },
+    {
+      "execution_key": "exec:REQ-3355DF6F:equipment_fulfillment",
+      "tool_name": "equipment_fulfillment",
+      "request_id": "REQ-3355DF6F",
+      "reference_code": "EQP-44DB35C3",
+      "payload": {
+        "amount_idr": 4200000,
+        "approved_by": null,
+        "category": "equipment_request",
+        "environment": null,
+        "equipment_item": "monitor",
+        "invoice_ref": null,
+        "leave_days": null,
+        "request_id": "REQ-3355DF6F",
+        "requester_id": "EMP-001",
+        "target_system": null,
+        "vendor_name": null
+      },
+      "executed_at": "2026-12-27T08:18:23Z"
+    }
+  ]
+}

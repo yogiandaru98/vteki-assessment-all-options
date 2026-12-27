@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>{{ detail.source.source_code }} — Source Profile</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 24px; color: #1f2937; background: #f8fafc; }
+    .panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 18px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 8px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+    th { background: #f1f5f9; }
+    .fp { color: #047857; font-weight: 600; }
+    .miss { color: #b91c1c; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <p><a href="/">&larr; Back to Governance Dashboard</a></p>
+  <h1>{{ detail.source.source_code }} — {{ detail.source.name }}</h1>
+
+  <div class="panel">
+    <p>
+      <strong>Type:</strong> <code>{{ detail.source.source_type }}</code> |
+      <strong>Access Scope:</strong> <code>{{ detail.source.access_scope }}</code> |
+      <strong>Rows:</strong> {{ detail.source.row_count }} |
+      <strong>Highest Sensitivity:</strong> <code>{{ detail.source.highest_sensitivity }}</code>
+    </p>
+    <p>
+      <strong>Owner:</strong> {% if detail.source.owner %}{{ detail.source.owner }}{% else %}<span class="miss">MISSING</span>{% endif %} |
+      <strong>Description:</strong> {% if detail.source.description %}{{ detail.source.description }}{% else %}<span class="miss">MISSING</span>{% endif %}
+    </p>
+  </div>
+
+  <div class="panel">
+    <h2>Column Profiles (Aggregate Statistics Only — Zero Raw Values)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Column</th>
+          <th>Type</th>
+          <th>Null Ratio</th>
+          <th>Distinct</th>
+          <th>Len (Min..Max)</th>
+          <th>Sensitivity</th>
+          <th>Pattern Stats &amp; False-Positive Suppression Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in detail.column_profiles %}
+        <tr>
+          <td><code>{{ c.column_name }}</code></td>
+          <td>{{ c.inferred_type }}</td>
+          <td>{{ c.null_ratio }}</td>
+          <td>{{ c.distinct_count }}</td>
+          <td>{{ c.min_len }}..{{ c.max_len }}</td>
+          <td><code>{{ c.sensitivity_level }}</code></td>
+          <td>
+            <small><code>{{ c.pattern_stats | tojson }}</code></small>
+            {% for note in c.false_positive_notes %}
+              <br/><span class="fp">{{ note }}</span>
+            {% endfor %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

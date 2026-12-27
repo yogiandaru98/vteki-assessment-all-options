@@ -1,0 +1,250 @@
+customer_id,full_name,created_at,kyc_tier,legacy_blocked
+CUST-0001,Dewi Hartono 1,03/07/2026 00:00:00,verified,0
+CUST-0002,Gita Setiawan 2,2026/04/18 00:00:00,premium,0
+CUST-0003,Joko Sari 3,19/02/2026 00:00:00,verified,0
+CUST-0004,Maya Nugroho 4,2026/06/19 00:00:00,basic,0
+CUST-0005,Putri Wibowo 5,28/04/2026 00:00:00,premium,0
+CUST-0006,Taufik Mahendra 6,2026-05-12T00:00:00Z,verified,0
+CUST-0007,Bima Kusuma 7,2026/08/25 00:00:00,verified,0
+CUST-0008,Eko Hidayat 8,22/06/2026 00:00:00,basic,0
+CUST0009,Hendra Permata 9,2026-06-28T00:00:00Z,verified,0
+CUST-0010,Kartika Santoso 10,20/02/2026 00:00:00,basic,0
+CUST-0011,Nadia Lestari 11,17/07/2026 00:00:00,premium,1
+CUST-0012,Rama Gunawan 12,2026-08-23T00:00:00Z,verified,0
+CUST-0013,Utami Wijaya 13,2026/05/05 00:00:00,verified,0
+CUST-0014,Citra Saputra 14,26/05/2026 00:00:00,premium,0
+CUST-0015,Fajar Rahmawati 15,2026-04-30T00:00:00Z,verified,0
+CUST-0016,Indah Pratama 16,2026-03-19T00:00:00Z,verified,0
+CUST-17,Lukman Hartono 17,2026-03-27T00:00:00Z,verified,0
+CUST-0018,Oki Setiawan 18,16/03/2026 00:00:00,basic,0
+CUST-0019,Sinta Sari 19,02/08/2026 00:00:00,basic,1
+CUST-0020,Adi Nugroho 20,2026/05/28 00:00:00,premium,0
+CUST0021,Dewi Wibowo 21,29/07/2026 00:00:00,basic,0
+CUST-22,Gita Mahendra 22,2026-03-27T00:00:00Z,verified,0
+CUST-0023,Joko Kusuma 23,12/06/2026 00:00:00,premium,0
+CUST-0024,Maya Hidayat 24,23/08/2026 00:00:00,verified,0
+CUST-0025,Putri Permata 25,2026-03-03T00:00:00Z,verified,0
+CUST-0026,Taufik Santoso 26,2026-04-26T00:00:00Z,basic,0
+CUST0027,Bima Lestari 27,23/05/2026 00:00:00,premium,0
+CUST-0028,Eko Gunawan 28,2026/06/04 00:00:00,verified,0
+CUST-0029,Hendra Wijaya 29,2026-06-18T00:00:00Z,verified,1
+CUST-0030,Kartika Saputra 30,2026/04/19 00:00:00,basic,0
+cust-0031,Nadia Rahmawati 31,2026/04/15 00:00:00,verified,0
+CUST-0032,Rama Pratama 32,2026/03/13 00:00:00,basic,0
+CUST-0033,Utami Hartono 33,2026-02-09T00:00:00Z,premium,0
+CUST-0034,Citra Setiawan 34,17/03/2026 00:00:00,verified,0
+CUST-0035,Fajar Sari 35,11/04/2026 00:00:00,basic,0
+CUST-0036,Indah Nugroho 36,2026-05-30T00:00:00Z,verified,0
+CUST-0037,Lukman Wibowo 37,2026-04-30T00:00:00Z,verified,0
+CUST-0038,Oki Mahendra 38,2026-06-03T00:00:00Z,premium,0
+CUST0039,Sinta Kusuma 39,2026-08-16T00:00:00Z,premium,0
+CUST-0040,Adi Hidayat 40,2026-07-29T00:00:00Z,verified,0
+ cust_41 ,Dewi Permata 41,2026-04-18T00:00:00Z,verified,0
+CUST0042,Gita Santoso 42,2026/08/20 00:00:00,basic,0
+cust-0043,Joko Lestari 43,2026-02-26T00:00:00Z,premium,0
+CUST-0044,Maya Gunawan 44,2026/08/26 00:00:00,verified,0
+CUST-0045,Putri Wijaya 45,10/02/2026 00:00:00,verified,0
+CUST-0046,Taufik Saputra 46,2026/04/27 00:00:00,basic,0
+CUST-0047,Bima Rahmawati 47,2026/07/02 00:00:00,basic,0
+CUST-0048,Eko Pratama 48,2026-03-29T00:00:00Z,basic,1
+CUST-0049,Hendra Hartono 49,2026/05/02 00:00:00,premium,0
+CUST0050,Kartika Setiawan 50,18/03/2026 00:00:00,premium,0
+CUST-0051,Nadia Sari 51,09/07/2026 00:00:00,verified,0
+ cust_52 ,Rama Nugroho 52,02/03/2026 00:00:00,verified,0
+CUST-0053,Utami Wibowo 53,2026/03/20 00:00:00,verified,0
+CUST-0054,Citra Mahendra 54,27/05/2026 00:00:00,basic,0
+CUST-0055,Fajar Kusuma 55,2026-05-08T00:00:00Z,verified,0
+CUST-0056,Indah Hidayat 56,2026/03/10 00:00:00,verified,0
+ cust_57 ,Lukman Permata 57,15/08/2026 00:00:00,verified,0
+CUST-0058,Oki Santoso 58,06/08/2026 00:00:00,verified,0
+CUST-0059,Sinta Lestari 59,30/05/2026 00:00:00,verified,0
+CUST-0060,Adi Gunawan 60,2026-08-26T00:00:00Z,verified,0
+CUST-0061,Dewi Wijaya 61,29/03/2026 00:00:00,verified,0
+CUST-0062,Gita Saputra 62,2026-07-17T00:00:00Z,premium,0
+CUST-0063,Joko Rahmawati 63,2026/05/07 00:00:00,basic,0
+CUST-0064,Maya Pratama 64,14/02/2026 00:00:00,verified,0
+CUST-0065,Putri Hartono 65,2026/03/30 00:00:00,basic,0
+CUST-0066,Taufik Setiawan 66,2026/03/09 00:00:00,premium,0
+CUST-0067,Bima Sari 67,2026/06/16 00:00:00,verified,0
+CUST-0068,Eko Nugroho 68,15/08/2026 00:00:00,basic,0
+CUST-0069,Hendra Wibowo 69,2026/04/24 00:00:00,premium,0
+CUST-0070,Kartika Mahendra 70,29/08/2026 00:00:00,basic,0
+CUST-0071,Nadia Kusuma 71,2026/08/28 00:00:00,premium,0
+CUST-0072,Rama Hidayat 72,2026-06-08T00:00:00Z,basic,0
+CUST-0073,Utami Permata 73,2026-02-19T00:00:00Z,verified,0
+CUST-0074,Citra Santoso 74,2026/07/17 00:00:00,verified,0
+CUST-0075,Fajar Lestari 75,2026-05-17T00:00:00Z,basic,0
+CUST-0076,Indah Gunawan 76,2026-04-26T00:00:00Z,verified,0
+CUST-0077,Lukman Wijaya 77,19/02/2026 00:00:00,basic,0
+CUST-0078,Oki Saputra 78,03/08/2026 00:00:00,premium,0
+CUST-0079,Sinta Rahmawati 79,2026/06/27 00:00:00,verified,0
+CUST0080,Adi Pratama 80,2026-07-01T00:00:00Z,verified,0
+CUST-0081,Dewi Hartono 81,2026-03-17T00:00:00Z,verified,0
+CUST-0082,Gita Setiawan 82,22/08/2026 00:00:00,verified,0
+CUST-0083,Joko Sari 83,2026-03-07T00:00:00Z,verified,0
+CUST-0084,Maya Nugroho 84,2026/04/02 00:00:00,basic,0
+CUST-0085,Putri Wibowo 85,2026-02-20T00:00:00Z,verified,0
+CUST-0086,Taufik Mahendra 86,03/03/2026 00:00:00,verified,0
+CUST-0087,Bima Kusuma 87,29/05/2026 00:00:00,basic,0
+CUST-0088,Eko Hidayat 88,2026-03-07T00:00:00Z,verified,0
+CUST-0089,Hendra Permata 89,2026-07-15T00:00:00Z,premium,1
+CUST-0090,Kartika Santoso 90,30/05/2026 00:00:00,verified,0
+CUST-0091,Nadia Lestari 91,2026-04-10T00:00:00Z,verified,0
+CUST-0092,Rama Gunawan 92,2026-04-06T00:00:00Z,basic,0
+CUST0093,Utami Wijaya 93,2026/06/21 00:00:00,verified,0
+CUST-0094,Citra Saputra 94,2026-02-26T00:00:00Z,premium,0
+CUST-0095,Fajar Rahmawati 95,2026-05-19T00:00:00Z,verified,1
+CUST-0096,Indah Pratama 96,21/02/2026 00:00:00,premium,0
+CUST-0097,Lukman Hartono 97,2026/03/14 00:00:00,verified,0
+ cust_98 ,Oki Setiawan 98,01/07/2026 00:00:00,basic,0
+CUST-0099,Sinta Sari 99,2026/06/26 00:00:00,premium,0
+CUST-0100,Adi Nugroho 100,2026/06/30 00:00:00,verified,0
+cust-0101,Dewi Wibowo 101,22/07/2026 00:00:00,verified,1
+CUST-0102,Gita Mahendra 102,2026/06/15 00:00:00,premium,0
+CUST-0103,Joko Kusuma 103,2026/08/17 00:00:00,premium,0
+CUST-0104,Maya Hidayat 104,02/05/2026 00:00:00,verified,0
+CUST-0105,Putri Permata 105,2026/04/17 00:00:00,basic,0
+CUST-0106,Taufik Santoso 106,12/02/2026 00:00:00,verified,0
+CUST-107,Bima Lestari 107,2026/07/15 00:00:00,verified,0
+CUST-0108,Eko Gunawan 108,2026-06-17T00:00:00Z,verified,0
+CUST-109,Hendra Wijaya 109,2026-02-20T00:00:00Z,premium,1
+CUST-0110,Kartika Saputra 110,25/05/2026 00:00:00,premium,0
+CUST-0111,Nadia Rahmawati 111,2026-05-25T00:00:00Z,verified,0
+CUST-0112,Rama Pratama 112,2026/07/07 00:00:00,verified,0
+CUST-0113,Utami Hartono 113,16/04/2026 00:00:00,verified,0
+CUST-0114,Citra Setiawan 114,2026/08/11 00:00:00,premium,0
+CUST-0115,Fajar Sari 115,2026/06/15 00:00:00,basic,0
+CUST-0116,Indah Nugroho 116,2026/02/18 00:00:00,premium,0
+CUST-0117,Lukman Wibowo 117,05/03/2026 00:00:00,verified,0
+CUST-0118,Oki Mahendra 118,2026/06/18 00:00:00,basic,0
+cust-0119,Sinta Kusuma 119,2026/02/09 00:00:00,verified,0
+CUST-0120,Adi Hidayat 120,2026/05/15 00:00:00,verified,0
+CUST-0121,Dewi Permata 121,16/05/2026 00:00:00,basic,0
+CUST-0122,Gita Santoso 122,2026/07/08 00:00:00,verified,0
+ cust_123 ,Joko Lestari 123,2026-04-23T00:00:00Z,verified,0
+CUST-0124,Maya Gunawan 124,2026-03-23T00:00:00Z,verified,0
+CUST-0125,Putri Wijaya 125,01/06/2026 00:00:00,verified,0
+CUST-0126,Taufik Saputra 126,2026-07-21T00:00:00Z,premium,0
+CUST-0127,Bima Rahmawati 127,2026-02-13T00:00:00Z,verified,0
+CUST-0128,Eko Pratama 128,29/08/2026 00:00:00,basic,0
+CUST-0129,Hendra Hartono 129,2026/02/27 00:00:00,premium,0
+CUST-0130,Kartika Setiawan 130,2026-08-21T00:00:00Z,verified,0
+CUST-0131,Nadia Sari 131,2026-08-14T00:00:00Z,premium,0
+CUST-0132,Rama Nugroho 132,09/08/2026 00:00:00,verified,0
+CUST-0133,Utami Wibowo 133,2026-08-10T00:00:00Z,verified,0
+CUST-0134,Citra Mahendra 134,2026-04-23T00:00:00Z,premium,0
+CUST-0135,Fajar Kusuma 135,2026-05-23T00:00:00Z,premium,0
+ cust_136 ,Indah Hidayat 136,12/08/2026 00:00:00,basic,0
+CUST0137,Lukman Permata 137,05/07/2026 00:00:00,basic,0
+CUST-0138,Oki Santoso 138,2026-07-10T00:00:00Z,verified,0
+CUST-0139,Sinta Lestari 139,28/06/2026 00:00:00,verified,0
+CUST-0140,Adi Gunawan 140,2026/07/30 00:00:00,premium,0
+CUST-0141,Dewi Wijaya 141,2026-05-10T00:00:00Z,verified,0
+CUST-0142,Gita Saputra 142,2026-08-09T00:00:00Z,verified,0
+CUST-0143,Joko Rahmawati 143,2026-04-14T00:00:00Z,verified,0
+CUST-0144,Maya Pratama 144,2026-07-02T00:00:00Z,verified,0
+CUST-0145,Putri Hartono 145,29/03/2026 00:00:00,premium,0
+CUST-0146,Taufik Setiawan 146,2026/06/26 00:00:00,basic,0
+CUST-0147,Bima Sari 147,02/03/2026 00:00:00,premium,0
+CUST-0148,Eko Nugroho 148,2026-03-12T00:00:00Z,verified,0
+CUST-0149,Hendra Wibowo 149,04/06/2026 00:00:00,premium,0
+CUST-0150,Kartika Mahendra 150,2026/05/03 00:00:00,verified,0
+CUST-0151,Nadia Kusuma 151,2026/07/04 00:00:00,premium,0
+CUST-0152,Rama Hidayat 152,2026-07-02T00:00:00Z,premium,0
+CUST-0153,Utami Permata 153,2026/03/25 00:00:00,basic,0
+CUST-0154,Citra Santoso 154,11/08/2026 00:00:00,verified,0
+CUST-0155,Fajar Lestari 155,2026-07-13T00:00:00Z,verified,0
+CUST-0156,Indah Gunawan 156,28/04/2026 00:00:00,premium,0
+CUST-0157,Lukman Wijaya 157,2026-05-06T00:00:00Z,basic,0
+CUST-0158,Oki Saputra 158,2026-07-21T00:00:00Z,basic,0
+CUST-0159,Sinta Rahmawati 159,2026/04/15 00:00:00,premium,0
+CUST-0160,Adi Pratama 160,2026-03-13T00:00:00Z,verified,0
+CUST-0161,Dewi Hartono 161,2026-05-16T00:00:00Z,premium,0
+CUST-0162,Gita Setiawan 162,18/07/2026 00:00:00,basic,0
+CUST-0163,Joko Sari 163,2026-06-05T00:00:00Z,premium,0
+CUST-0164,Maya Nugroho 164,2026/05/21 00:00:00,verified,0
+CUST-165,Putri Wibowo 165,2026-04-30T00:00:00Z,premium,0
+CUST-0166,Taufik Mahendra 166,15/03/2026 00:00:00,premium,0
+CUST-0167,Bima Kusuma 167,2026/02/08 00:00:00,verified,0
+CUST-0168,Eko Hidayat 168,09/07/2026 00:00:00,verified,0
+CUST-0169,Hendra Permata 169,2026/08/20 00:00:00,verified,0
+CUST-0170,Kartika Santoso 170,2026-05-11T00:00:00Z,verified,0
+CUST-0171,Nadia Lestari 171,2026/08/01 00:00:00,premium,0
+CUST-172,Rama Gunawan 172,22/06/2026 00:00:00,premium,1
+CUST-0173,Utami Wijaya 173,2026-04-05T00:00:00Z,basic,0
+cust-0174,Citra Saputra 174,2026/06/30 00:00:00,verified,0
+CUST-0175,Fajar Rahmawati 175,01/08/2026 00:00:00,verified,0
+CUST-0176,Indah Pratama 176,2026/08/24 00:00:00,verified,0
+CUST0177,Lukman Hartono 177,2026-07-17T00:00:00Z,premium,0
+CUST-0178,Oki Setiawan 178,2026-03-06T00:00:00Z,basic,0
+CUST-0179,Sinta Sari 179,2026/06/03 00:00:00,basic,0
+CUST-0180,Adi Nugroho 180,2026/05/21 00:00:00,verified,0
+CUST-0181,Dewi Wibowo 181,09/05/2026 00:00:00,basic,0
+CUST-0182,Gita Mahendra 182,2026-05-26T00:00:00Z,verified,0
+CUST-0183,Joko Kusuma 183,2026-02-22T00:00:00Z,verified,0
+CUST-0184,Maya Hidayat 184,2026/03/08 00:00:00,premium,0
+CUST-0185,Putri Permata 185,2026-03-28T00:00:00Z,verified,0
+CUST-0186,Taufik Santoso 186,28/04/2026 00:00:00,verified,1
+CUST-0187,Bima Lestari 187,2026-06-21T00:00:00Z,verified,0
+CUST-0188,Eko Gunawan 188,06/07/2026 00:00:00,verified,1
+CUST-0189,Hendra Wijaya 189,26/04/2026 00:00:00,verified,0
+CUST-0190,Kartika Saputra 190,2026-04-12T00:00:00Z,verified,1
+CUST-0191,Nadia Rahmawati 191,2026-05-29T00:00:00Z,verified,0
+CUST-0192,Rama Pratama 192,29/03/2026 00:00:00,verified,1
+ cust_193 ,Utami Hartono 193,23/03/2026 00:00:00,verified,0
+CUST-0194,Citra Setiawan 194,2026-07-04T00:00:00Z,verified,1
+CUST-0195,Fajar Sari 195,2026-05-30T00:00:00Z,verified,0
+CUST-0196,Indah Nugroho 196,30/05/2026 00:00:00,verified,1
+CUST-0197,Lukman Wibowo 197,2026-07-09T00:00:00Z,verified,0
+CUST-0198,Oki Mahendra 198,2026/04/23 00:00:00,verified,1
+CUST-0199,Sinta Kusuma 199,06/07/2026 00:00:00,verified,0
+CUST-0200,Adi Hidayat 200,2026/05/26 00:00:00,verified,1
+CUST-0201,Dewi Permata 201,28/05/2026 00:00:00,verified,0
+ cust_202 ,Gita Santoso 202,2026/06/27 00:00:00,verified,1
+CUST-0203,Joko Lestari 203,2026/06/07 00:00:00,verified,0
+CUST-0204,Maya Gunawan 204,2026-11-10T08:00:00Z,basic,1
+CUST-0205,Putri Wijaya 205,2026/11/07 08:00:00,basic,0
+CUST-0206,Taufik Saputra 206,2026-11-10T08:00:00Z,basic,1
+CUST-0207,Bima Rahmawati 207,2026-11-13T08:00:00Z,basic,0
+CUST-0208,Eko Pratama 208,2026/11/12 08:00:00,basic,1
+ cust_209 ,Hendra Hartono 209,2026/11/08 08:00:00,basic,0
+cust-0210,Kartika Setiawan 210,07/11/2026 08:00:00,basic,1
+CUST-0211,Nadia Sari 211,2026-11-06T08:00:00Z,basic,0
+CUST-0212,Rama Nugroho 212,11/11/2026 08:00:00,basic,1
+CUST-0213,Utami Wibowo 213,2026-11-09T08:00:00Z,basic,0
+CUST-0214,Citra Mahendra 214,2026-11-12T08:00:00Z,basic,1
+CUST-0215,Fajar Kusuma 215,06/11/2026 08:00:00,basic,0
+CUST-0216,Indah Hidayat 216,2026-11-08T08:00:00Z,basic,1
+CUST-0217,Lukman Permata 217,2026/11/11 08:00:00,basic,0
+CUST-0218,Oki Santoso 218,09/11/2026 08:00:00,basic,1
+CUST0219,Sinta Lestari 219,2026/11/07 08:00:00,basic,0
+CUST-0220,Adi Gunawan 220,2026-11-06T08:00:00Z,basic,1
+CUST-0221,Dewi Wijaya 221,2026/11/11 08:00:00,basic,0
+CUST-222,Gita Saputra 222,09/11/2026 08:00:00,basic,1
+CUST-0223,Joko Rahmawati 223,2026-11-13T08:00:00Z,basic,0
+CUST-0224,Maya Pratama 224,2026/11/12 08:00:00,basic,1
+CUST-0225,Putri Hartono 225,2026/06/05 00:00:00,verified,1
+CUST-0226,Taufik Setiawan 226,2026-07-03T00:00:00Z,verified,0
+cust-0227,Bima Sari 227,2026-08-01T00:00:00Z,verified,0
+CUST0228,Eko Nugroho 228,2026/07/08 00:00:00,verified,1
+CUST-0229,Hendra Wibowo 229,2026/05/25 00:00:00,verified,0
+CUST-0230,Kartika Mahendra 230,2026/05/18 00:00:00,verified,0
+CUST-0231,Nadia Kusuma 231,2026/07/07 00:00:00,verified,1
+CUST-0232,Rama Hidayat 232,2026/04/23 00:00:00,verified,0
+CUST-0233,Utami Permata 233,2026-05-26T00:00:00Z,verified,0
+CUST-0234,Citra Santoso 234,2026-05-27T00:00:00Z,verified,1
+CUST-0235,Fajar Lestari 235,2026/05/08 00:00:00,verified,0
+CUST-0236,Indah Gunawan 236,2026/07/06 00:00:00,verified,0
+CUST-0237,Lukman Wijaya 237,2026-04-10T00:00:00Z,verified,1
+CUST-0238,Oki Saputra 238,18/07/2026 00:00:00,verified,0
+CUST-0239,Sinta Rahmawati 239,2026-07-26T00:00:00Z,verified,0
+CUST-0240,Adi Pratama 240,2026-06-05T00:00:00Z,verified,1
+CUST-0001,Dewi Hartono 1,03/07/2026 00:00:00,verified,0
+CUST-0002,Gita Setiawan 2,2026/04/18 00:00:00,premium,0
+CUST-0003,Joko Sari 3,19/02/2026 00:00:00,verified,0
+CUST-0004,Maya Nugroho 4,2026/06/19 00:00:00,basic,0
+CUST-0005,Putri Wibowo 5,28/04/2026 00:00:00,premium,0
+CUST-0006,Taufik Mahendra 6,2026-05-12T00:00:00Z,verified,0
+,Missing ID User,2026-10-01T00:00:00Z,basic,0
+CUST-8881,Bad Date User,not-a-timestamp,basic,0
+CUST-8882,,2026-10-05T00:00:00Z,basic,0
