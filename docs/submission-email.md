@@ -33,15 +33,15 @@ Yogi Andaru
 
 ## Pre-send checklist
 
-- [ ] Push the repository to the public GitHub repository (keep it public/readable).
-- [ ] Ensure the two confidential source PDFs are NOT committed (they are listed in `.gitignore`; never
+- [x] Push the repository to the public GitHub repository (keep it public/readable).
+- [x] Ensure the two confidential source PDFs are NOT committed (they are listed in `.gitignore`; never
       publish or attach the brief/scenarios).
-- [ ] Verify https://github.com/yogiandaru98/vteki-assessment-all-options is public and opens without login.
-- [ ] Confirm the two confidential source PDFs remain absent from the public repository (they are ignored
+- [x] Verify https://github.com/yogiandaru98/vteki-assessment-all-options is public and opens without login.
+- [x] Confirm the two confidential source PDFs remain absent from the public repository (they are ignored
       by `.gitignore`).
-- [ ] Run `python scripts/verify.py --check` and `python scripts/verify.py` personally, then confirm the
+- [x] Run `python scripts/verify.py --check` and `python scripts/verify.py` personally, then confirm the
       AI Note reflects the results.
-- [ ] Confirm `docs/Andaru_Yogi_VTEKI_AISE_DecisionNote.pdf` (4 pages) and
+- [x] Confirm `docs/Andaru_Yogi_VTEKI_AISE_DecisionNote.pdf` (4 pages) and
       `docs/Andaru_Yogi_VTEKI_AISE_AINote.pdf` (1 page) are current.
 - [ ] Verify the exact em-dash subject line above.
 - [ ] **Confidential data reminder:** the official brief and its scenarios are confidential to V-TEKI.

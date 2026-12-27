@@ -17,7 +17,7 @@
 
 - Reviewed the service/DB/API layers, tests, READMEs, and captured outputs for all four options.
 - Checked each option's invariants explicitly: temporal cutoff and label non-leakage (A); retrieval-time SQL RBAC, exact offsets, and injection quarantine (B); approval/idempotency/retry authorization (C); zero raw PII in DB/API/logs and structural NIK validation (D).
-- The AI coding assistant executed `python seed.py`, `pytest -v`, and `python scripts/verify.py` in this workspace; actual full-suite logs are saved in each `option-*/evidence/pytest_output.txt` (A 8, B 12, C 12, D 7 passed). I have not personally re-run the full suite in a separate terminal; the AI verification logs are the execution evidence recorded in this repository.
+- The AI coding assistant executed `python seed.py`, `pytest -v`, and `python scripts/verify.py` during development; actual full-suite logs are saved in each `option-*/evidence/pytest_output.txt` (A 8, B 12, C 12, D 7 passed). I then personally ran `python scripts/verify.py --check` and `python scripts/verify.py` in a separate PowerShell session before submission: CHECK OK and A 8 / B 12 / C 12 / D 7 passed.
 
 ## One AI suggestion I rejected or corrected
 
